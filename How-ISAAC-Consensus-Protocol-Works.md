@@ -1,5 +1,3 @@
-# ISAAC Consensus Protocol
-
 ## States
 
 There are 4 state, `INIT` → `SIGN` → `ACCEPT` → `ALL-CONFIRM`
