@@ -1,0 +1,104 @@
+# Installation
+
+To install `sebak` command, you can simply run,
+```sh
+$ go install github.com/owlchain/sebak/cmd/sebak/
+```
+
+# Options
+```sh
+$ sebak
+Usage:
+  sebak [flags]
+  sebak [command]
+
+Available Commands:
+  genesis     initialize new network
+  help        Help about any command
+  key         Keypair management
+  node        Run sekbak node
+  version     Print the version
+
+Flags:
+  -h, --help   help for sebak
+
+Use "sebak [command] --help" for more information about a command.
+```
+
+# Commands
+## Generate Keypair
+
+With `key generate` you can generate new keypair.
+
+```
+$ sebak key generate
+       Secret Seed: SCJNVYWXJX4COHWJRPSYXJU6FOI2ZJGDIBDTFHUMKQL6ZNGXOAGK2IZT
+    Public Address: GDANB4X55ZATEO7DORBYNLRPQK2REHHGXPFDFI6KDEKZECR2NGEKDR5C
+```
+
+## `sebak genesis`
+
+It will create new genesis account and it's block.
+
+At first, you should generate new keypair for genesis account.
+```sh
+$ sebak key generate --short
+SCAVYSGE44WRBXF3U3VU76ARHXFUGZPHXORLAH4TCFXJVACETT3PHDJU GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN
+```
+and then, with new public address, `GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN`, you can generate genesis block.
+```
+$ SEBAK genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN
+```
+By default, the balance of genesis account will be `1,000,000,000,000`(a hundred billion), of course you can change it with `--balance` option.
+
+```
+$ SEBAK genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN --balance 1,000,000,000,000.0000000
+```
+
+## `sebak node`
+
+It will run the node and will join the network.
+
+```sh
+$ sebak node -h
+Run sekbak node
+
+Usage:
+  sebak node [flags]
+
+Flags:
+      --endpoint string        endpoint uri to listen on ('https://0.0.0.0:12345') (default "https://0.0.0.0:12345")
+  -h, --help                   help for node
+      --log-level string       log level, {crit, error, warn, info, debug} (default "info")
+      --log-output string      set log output file
+      --network-id string      network id
+      --secret-seed string     secret seed of this node
+      --storage string         storage uri (default "file:///sebak/db")
+      --tls-cert string        tls certificate file (default "sebak.crt")
+      --tls-key string         tls key file (default "sebak.key")
+      --validator validators   set validator: '<public address>,<endpoint url>,<alias>' or <public address>,<endpoint url>
+      --verbose                verbose
+```
+
+This is basic example.
+```
+$ sebak node \
+    --network-id 'this-is-test-sebak-network' \
+    --endpoint "https://localhost:12345" \
+    --tls-key 'sebak.key' \
+    --tls-cert 'sebak.crt' \
+    --secret-seed SCN4NSV5SVHIZWUDJFT4Z5FFVHO3TFRTOIBQLHMNPAZJ37K5A2YFSCBM \
+    --validator GBWCMWDUZK67YNUZ44UPNVFYZRSCCS4OLE6ORWD4ZLI2MVGY4KJDPHMO,https://localhost:12346 \
+    --validator GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6,https://localhost:12347
+```
+> SEBAK use HTTP2 protocol, so you should manually set your own SSL certificates
+
+This node will be accessed thru `https://localhost:12345` and will have 2 another nodes(https://localhost:12346 and https://localhost:12347) as validator.
+
+## `sebak version`
+
+Print current version.
+```sh
+$ sebak version
+0.1.0+proto
+```
