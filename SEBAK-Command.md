@@ -1,9 +1,4 @@
-# Installation
-
-To install `sebak` command, you can simply run,
-```sh
-$ go install github.com/owlchain/sebak/cmd/sebak/
-```
+To install `sebak` command, please check the [installation guide](SEBAK-Installation-Guide).
 
 # Options
 ```sh
