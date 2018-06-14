@@ -1,1 +1,1 @@
-Welcome to the sebak wiki!
+Welcome to the SEBAK.
