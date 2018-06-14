@@ -13,16 +13,16 @@ If you already deployed network, generating genesis block should be skipped.
 As we introduced, to compose network is the making small group of nodes, *quorum* and it will be first step. There are several rules to make *quorum*.
 
 * One *quorum* should have 4 or more nodes at least, but for testing 3 nodes can be possible
-* If you have several *quorums*, each *quorum* must have same nodes with the other nodes. If you have 2 quourums and each quorum has these nodes for Example;
+* If you have several *quorums*, each *quorum* must have same nodes with the other nodes. If you have 2 quourums and each quorum has these nodes for example;
 
     - quorum #0: node0, node1, node2, **node3**, **node4**
     - quorum #1: **node3**, **node4**, node5, node6, node7
 
  "quorum #0" and "quorum #1" have same nodes, "node3", "node4", these composition of *quorum*, we call, *quorum intersection* and the common nodes is *quorum intersected nodes*. Without *quorum* intersection, the network can not make agreement. In this page, we will introduce a example for one *quorum* and 3 nodes.
 
-## Generate genesis Block
+## Generate Genesis Block
 
-> shortly, blockchain is the chains of block and genesis block is the first block of entire blocks.
+> Shortly, blockchain is the chains of block and genesis block is the first block of entire blocks.
 
 Before generating genesis block, you must make the keypair for genesis block.
 
