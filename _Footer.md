@@ -1,1 +1,1 @@
-| [boscoin.io](https://boscoin.io) | [~~Testnet~~]() | [~~Testnet Wallet~~]() |
+[boscoin.io](https://boscoin.io) | [~~Testnet~~]() | [~~Testnet Wallet~~]()
