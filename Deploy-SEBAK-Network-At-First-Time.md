@@ -26,7 +26,7 @@ As we introduced, to compose network is the making small group of nodes, *quorum
 
 Before generating genesis block, you must make the keypair for genesis block.
 
-> Keypair of sebak has 2 important concepts. *secret seed* and *public address*. As name implies, *public address* will be used to represent your account. So you can send and receive payments using the *public address*. The *secret seed* is such like private key. If you open your account, you can use it. This could not be shared with others, so keep it safe.
+> Keypair of sebak has 2 important concepts. *secret seed* and *public address*. As name implies, *public address* will be used to represent your account. So you can send and receive payments using the *public address*. The *secret seed* is such like private key. If you open your account, you can use it. This could not be shared with other people, so keep it safe.
 
 sebak can make keypair, *secret seed* and *public address*.
 ```sh
@@ -35,7 +35,7 @@ $ sebak key generate
     Public Address: GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
 ```
 
-The *public address* will be for genesis block and it"s account. Now you can generate genesis block like this.
+The *public address* will be for genesis block and its account. Now you can generate genesis block like below.
 
 ```sh
 $ sebak genesis GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
@@ -115,7 +115,7 @@ $ sebak node \
     --log-level debug \
 ```
 
-If nodes successfully launched, each node will connect each other and will be ready to get consensus.
+If nodes launched sucessful, each node will connect other nodes and will be ready to make consensus.
 
 # Spinning Network using Docker
 

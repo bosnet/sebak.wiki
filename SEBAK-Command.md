@@ -52,7 +52,7 @@ $ SEBAK genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN --balan
 
 ## `sebak node`
 
-It will run the node and will join the network.
+This command will run the node and will join the network.
 
 ```sh
 $ sebak node -h
@@ -88,11 +88,11 @@ $ sebak node \
 ```
 > SEBAK use HTTP2 protocol, so you should manually set your own SSL certificates
 
-This node will be accessed thru `https://localhost:12345` and will have 2 another nodes(https://localhost:12346 and https://localhost:12347) as validator.
+This node will be accessed through `https://localhost:12345` and node have 2 another nodes(https://localhost:12346 and https://localhost:12347) as validator.
 
 ## `sebak version`
 
-Print current version.
+This command for print current version.
 ```sh
 $ sebak version
 0.1.0+proto

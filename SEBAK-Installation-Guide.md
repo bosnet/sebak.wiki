@@ -1,3 +1,4 @@
+## Prerequisite
 Before installing, you must install Go 1.9 or above and *dep*. You can check how to install *dep* in [dep installation](https://github.com/golang/dep#installation).
 
 To start sebak:
