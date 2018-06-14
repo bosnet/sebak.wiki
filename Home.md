@@ -1,1 +1,1 @@
-Welcome to the SEBAK.
+Welcome to SEBAK.
