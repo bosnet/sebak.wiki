@@ -9,6 +9,8 @@ $ export GOPATH=$(pwd)
 $ go get boscoin.io/sebak
 $ cd src/boscoin.io/sebak
 $ dep ensure
+```
+```
 $ go install boscoin.io/sebak/cmd/sebak
 ```
 
