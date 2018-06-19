@@ -70,9 +70,14 @@ You must generate genesis block in every nodes
 
 ### Running
 
-> To run sebak, you need SSL certificates for HTTP2 protocol. To create self-signed SSL certificates, see [Generating a self-signed certificate using OpenSSL](https://www.ibm.com/support/knowledgecenter/en/SSWHYP_4.0.0/com.ibm.apimgmt.cmc.doc/task_apionprem_gernerate_self_signed_openSSL.html).
+To run sebak, you need SSL certificates for HTTP2 protocol.
+```sh
+$ sebak tls
+```
 
-After successfully creating genesis block and your own SSL certificates, run *n0*:
+> If you want to create self-signed SSL certificates, see [Generating a self-signed certificate using OpenSSL](https://www.ibm.com/support/knowledgecenter/en/SSWHYP_4.0.0/com.ibm.apimgmt.cmc.doc/task_apionprem_gernerate_self_signed_openSSL.html).
+
+After successfully creating genesis block and SSL certificates, run *n0*:
 
 ```sh
 $ sebak node \
