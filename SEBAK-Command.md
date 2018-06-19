@@ -12,6 +12,7 @@ Available Commands:
   help        Help about any command
   key         Keypair management
   node        Run sekbak node
+  tls         Generate tls certificate and key file
   version     Print the version
 
 Flags:
@@ -50,6 +51,25 @@ By default, the balance of genesis account will be `1,000,000,000,000`(a hundred
 $ SEBAK genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN --balance 1,000,000,000,000.0000000
 ```
 
+## `sebak tls`
+SEBAK use HTTP2 protocol, so it needs SSL certificates. This command will generate self signed SSL certificate.
+
+> You could also set your own SSL certificates manually.
+
+```sh
+$ sebak tls -h
+Generate tls certificate and key file
+
+Usage:
+  ./sebak tls [flags]
+
+Flags:
+      --cert string     tls certificate file name (default "sebak.crt")
+  -h, --help            help for tls
+      --key string      tls key file name (default "sebak.key")
+      --output string   tls output path (default ".")
+```
+
 ## `sebak node`
 
 This command will run the node and will join the network.
@@ -86,7 +106,6 @@ $ sebak node \
     --validator GBWCMWDUZK67YNUZ44UPNVFYZRSCCS4OLE6ORWD4ZLI2MVGY4KJDPHMO,https://localhost:12346 \
     --validator GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6,https://localhost:12347
 ```
-> SEBAK use HTTP2 protocol, so you should manually set your own SSL certificates
 
 This node will be accessed through `https://localhost:12345` and node have 2 another nodes(https://localhost:12346 and https://localhost:12347) as validator.
 
