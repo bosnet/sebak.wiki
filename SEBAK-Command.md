@@ -76,23 +76,25 @@ This command will run the node and will join the network.
 
 ```sh
 $ sebak node -h
-Run sekbak node
+Run sebak node
 
 Usage:
   sebak node [flags]
 
 Flags:
-      --endpoint string        endpoint uri to listen on ('https://0.0.0.0:12345') (default "https://0.0.0.0:12345")
-  -h, --help                   help for node
-      --log-level string       log level, {crit, error, warn, info, debug} (default "info")
-      --log-output string      set log output file
-      --network-id string      network id
-      --secret-seed string     secret seed of this node
-      --storage string         storage uri (default "file:///sebak/db")
-      --tls-cert string        tls certificate file (default "sebak.crt")
-      --tls-key string         tls key file (default "sebak.key")
-      --validator validators   set validator: '<public address>,<endpoint url>,<alias>' or <public address>,<endpoint url>
-      --verbose                verbose
+      --accept-threshold string   accept threshold (default "60")
+      --endpoint string           endpoint uri to listen on (default "https://0.0.0.0:12345")
+  -h, --help                      help for node
+      --log-level string          log level, {crit, error, warn, info, debug} (default "info")
+      --log-output string         set log output file
+      --network-id string         network id
+      --secret-seed string        secret seed of this node
+      --sign-threshold string     sign threshold (default "60")
+      --storage string            storage uri (default "file:///Users/jslee/go/src/boscoin.io/sebak/db")
+      --tls-cert string           tls certificate file (default "sebak.crt")
+      --tls-key string            tls key file (default "sebak.key")
+      --validator validators      set validator: '<public address>,<endpoint url>,<alias>' or <public address>,<endpoint url>
+      --verbose                   verbose
 ```
 
 This is basic example.
