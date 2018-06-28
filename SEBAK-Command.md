@@ -1,7 +1,7 @@
 To install `sebak` command, please check the [installation guide](SEBAK-Installation-Guide).
 
 # Options
-```sh
+```
 $ sebak
 Usage:
   sebak [flags]
@@ -37,26 +37,26 @@ $ sebak key generate
 It will create new genesis account and it's block.
 
 At first, you should generate new keypair for genesis account.
-```sh
+```
 $ sebak key generate --short
 SCAVYSGE44WRBXF3U3VU76ARHXFUGZPHXORLAH4TCFXJVACETT3PHDJU GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN
 ```
 and then, with new public address, `GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN`, you can generate genesis block.
 ```
-$ SEBAK genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN
+$ sebak genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN
 ```
 By default, the balance of genesis account will be `1,000,000,000,000`(a hundred billion), of course you can change it with `--balance` option.
 
 ```
-$ SEBAK genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN --balance 1,000,000,000,000.0000000
+$ sebak genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN --balance 1,000,000,000,000.0000000
 ```
 
 ## `sebak tls`
-SEBAK use HTTP2 protocol, so it needs SSL certificates. This command will generate self signed SSL certificate.
+SEBAK use HTTP2 protocol, so it needs SSL certificates. This command will generate self-signed SSL certificate.
 
 > You could also set your own SSL certificates manually.
 
-```sh
+```
 $ sebak tls -h
 Generate tls certificate and key file
 
@@ -74,7 +74,7 @@ Flags:
 
 This command will run the node and will join the network.
 
-```sh
+```
 $ sebak node -h
 Run sebak node
 
@@ -90,10 +90,10 @@ Flags:
       --network-id string         network id
       --secret-seed string        secret seed of this node
       --sign-threshold string     sign threshold (default "60")
-      --storage string            storage uri (default "file:///Users/jslee/go/src/boscoin.io/sebak/db")
+      --storage string            storage uri (default "file:///Users/spikeekips/workspace/blockchainos/sebak/src/boscoin.io/sebak/db")
       --tls-cert string           tls certificate file (default "sebak.crt")
       --tls-key string            tls key file (default "sebak.key")
-      --validator validators      set validator: '<public address>,<endpoint url>,<alias>' or <public address>,<endpoint url>
+      --validators string         set validator: <endpoint url>?address=<public address>[&alias=<alias>] [ <validator>...]
       --verbose                   verbose
 ```
 
@@ -105,8 +105,7 @@ $ sebak node \
     --tls-key 'sebak.key' \
     --tls-cert 'sebak.crt' \
     --secret-seed SCN4NSV5SVHIZWUDJFT4Z5FFVHO3TFRTOIBQLHMNPAZJ37K5A2YFSCBM \
-    --validator GBWCMWDUZK67YNUZ44UPNVFYZRSCCS4OLE6ORWD4ZLI2MVGY4KJDPHMO,https://localhost:12346 \
-    --validator GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6,https://localhost:12347
+    --validators "https://localhost:12346?address=GBWCMWDUZK67YNUZ44UPNVFYZRSCCS4OLE6ORWD4ZLI2MVGY4KJDPHMO https://localhost:12347?addres=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6"
 ```
 
 This node will be accessed through `https://localhost:12345` and node have 2 another nodes(https://localhost:12346 and https://localhost:12347) as validator.
@@ -114,7 +113,7 @@ This node will be accessed through `https://localhost:12345` and node have 2 ano
 ## `sebak version`
 
 This command for print current version.
-```sh
+```
 $ sebak version
 0.1.0+proto
 ```
