@@ -39,7 +39,7 @@ The *public address* will be for genesis block and its account. Now you can gene
 $ sebak genesis GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
 successfully created genesis block
 ```
-> You can also check the usage of `sebak key generate` in [SEBAK Commands](SEBAK-Command#sebak-genesis).
+> You can also check the usage of `sebak key generate` in [SEBAK Commands](SEBAK-Commands#sebak-genesis).
 
 You must generate genesis block in every nodes
 
