@@ -1,5 +1,3 @@
-# Deploy Network
-
 To deploy the sebak network, the basic steps are mentioned below.
 
 1. Compose network
@@ -8,7 +6,7 @@ To deploy the sebak network, the basic steps are mentioned below.
 
 If you already deployed network, generating genesis block should be skipped.
 
-## How To Compose Network
+# How To Compose Network
 
 As we introduced, to compose network is the making small group of nodes, *quorum* and it will be first step. There are several rules to make *quorum*.
 
@@ -20,7 +18,7 @@ As we introduced, to compose network is the making small group of nodes, *quorum
 
  "quorum #0" and "quorum #1" have same nodes, "node3", "node4", these composition of *quorum*, we call, *quorum intersection* and the common nodes is *quorum intersected nodes*. Without *quorum* intersection, the network can not make agreement. In this page, we will introduce a example for one *quorum* and 3 nodes.
 
-## Generate Genesis Block
+# Generate Genesis Block
 
 > Shortly, blockchain is the chains of block and genesis block is the first block of entire blocks.
 
@@ -45,11 +43,11 @@ successfully created genesis block
 
 You must generate genesis block in every nodes
 
-## Deploying Node
+# Deploying Node
 
 > You don"t need high performance machine for deploying sebak, but your nodes should be on the very fast network environment.
 
-### Nodes and Keys
+## Nodes and Keys
 
 * Nodes
 
@@ -68,7 +66,7 @@ You must generate genesis block in every nodes
 | *n2* | `SDQKKG2MBSAXVLUE5JFNM7MXQ7MV7WPRIEOS7U7KLWFDKYDKXTLSSRTC` | `GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6` |
 
 
-### Running
+## Running
 
 To run sebak, you need SSL certificates for HTTP2 protocol.
 ```
