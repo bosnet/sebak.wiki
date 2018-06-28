@@ -29,7 +29,7 @@ Before generating genesis block, you must make the keypair for genesis block.
 > Keypair of sebak has 2 important concepts. *secret seed* and *public address*. As name implies, *public address* will be used to represent your account. So you can send and receive payments using the *public address*. The *secret seed* is such like private key. If you open your account, you can use it. This could not be shared with other people, so keep it safe.
 
 sebak can make keypair, *secret seed* and *public address*.
-```sh
+```
 $ sebak key generate
        Secret Seed: SCN4NSV5SVHIZWUDJFT4Z5FFVHO3TFRTOIBQLHMNPAZJ37K5A2YFSCBM
     Public Address: GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
@@ -37,11 +37,11 @@ $ sebak key generate
 
 The *public address* will be for genesis block and its account. Now you can generate genesis block like below.
 
-```sh
+```
 $ sebak genesis GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
 successfully created genesis block
 ```
-> You can also check the usage of `sebak key generate` in [SEBAK Command](SEBAK Command#sebak-genesis).
+> You can also check the usage of `sebak key generate` in [SEBAK Commands](SEBAK-Command#sebak-genesis).
 
 You must generate genesis block in every nodes
 
@@ -71,7 +71,7 @@ You must generate genesis block in every nodes
 ### Running
 
 To run sebak, you need SSL certificates for HTTP2 protocol.
-```sh
+```
 $ sebak tls
 ```
 
@@ -79,7 +79,7 @@ $ sebak tls
 
 After successfully creating genesis block and SSL certificates, run *n0*:
 
-```sh
+```
 $ sebak node \
     --network-id "this-is-test-sebak-network" \
     --endpoint "https://localhost:12345" \
@@ -87,13 +87,12 @@ $ sebak node \
     --tls-cert "sebak.crt" \
     --storage "file:///tmp/db-n0" \
     --secret-seed SCN4NSV5SVHIZWUDJFT4Z5FFVHO3TFRTOIBQLHMNPAZJ37K5A2YFSCBM \
-    --validator "GDPQ2LBYP3RL3O675H2N5IEYM6PRJNUA5QFMKXIHGTKEB5KS5T3KHFA2,https://localhost:12346" \
-    --validator "GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6,https://localhost:12347"
+    --validator "https://localhost:12346?address=GDPQ2LBYP3RL3O675H2N5IEYM6PRJNUA5QFMKXIHGTKEB5KS5T3KHFA2 https://localhost:12347?address=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6" \
     --log-level debug \
 ```
 
 and *n1*
-```sh
+```
 $ sebak node \
     --network-id "this-is-test-sebak-network" \
     --endpoint "https://localhost:12346" \
@@ -101,13 +100,12 @@ $ sebak node \
     --tls-cert "sebak.crt" \
     --storage "file:///tmp/db-n1" \
     --secret-seed SBGJDQ2J4PIYU7JVGKIBLNF6X3DOEVW3I4W2T77M2B47X2MPSUNXZ7T7 \
-    --validator "GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F,https://localhost:12345" \
-    --validator "GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6,https://localhost:12347"
+    --validator "https://localhost:12345?address=GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F https://localhost:12347?address=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6" \
     --log-level debug \
 ```
 
 and *n2*
-```sh
+```
 $ sebak node \
     --network-id "this-is-test-sebak-network" \
     --endpoint "https://localhost:12347" \
@@ -115,8 +113,7 @@ $ sebak node \
     --tls-cert "sebak.crt" \
     --storage "file:///tmp/db-n2" \
     --secret-seed SDQKKG2MBSAXVLUE5JFNM7MXQ7MV7WPRIEOS7U7KLWFDKYDKXTLSSRTC \
-    --validator "GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F,https://localhost:12345" \
-    --validator "GDPQ2LBYP3RL3O675H2N5IEYM6PRJNUA5QFMKXIHGTKEB5KS5T3KHFA2,https://localhost:12346"
+    --validator "https://localhost:12345?address=GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F https://localhost:12346?address=GDPQ2LBYP3RL3O675H2N5IEYM6PRJNUA5QFMKXIHGTKEB5KS5T3KHFA2" \
     --log-level debug \
 ```
 
@@ -127,7 +124,7 @@ If nodes launched sucessful, each node will connect other nodes and will be read
 To spawn a simple network, we prepared to deploy using docker.
 
 First build the docker image:
-```sh
+```
 docker build . -t sebak
 # The build process creates a rather large image, which is regenarated every time
 # To clean up all orphaned images, you can run the following command
@@ -136,7 +133,7 @@ docker rmi -f $(docker images -f "dangling=true" -q)
 
 Then you can spawn 3 nodes using the following commands:
 
-```sh
+```
 docker run --net host --rm -it --env-file=docker/node1.env sebak
 docker run --net host --rm -it --env-file=docker/node2.env sebak
 docker run --net host --rm -it --env-file=docker/node3.env sebak
