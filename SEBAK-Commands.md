@@ -14,6 +14,7 @@ Available Commands:
   node        Run sekbak node
   tls         Generate tls certificate and key file
   version     Print the version
+  wallet      CLI for wallet management
 
 Flags:
   -h, --help   help for sebak
@@ -108,7 +109,22 @@ $ sebak node \
     --validators "https://localhost:12346?address=GBWCMWDUZK67YNUZ44UPNVFYZRSCCS4OLE6ORWD4ZLI2MVGY4KJDPHMO https://localhost:12347?addres=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6"
 ```
 
-This node will be accessed through `https://localhost:12345` and node have 2 another nodes(https://localhost:12346 and https://localhost:12347) as validator.
+This node will be accessible through `https://localhost:12345` and node have 2 another nodes(https://localhost:12346 and https://localhost:12347) as validator.
+
+## `sebak wallet`
+
+This command allows to interact with the network through the CLI interface.
+Currently, only payment is implemented, with account creation being an option of payment:
+```
+Usage:
+  ./sebak wallet payment <receiver pubkey> <amount> <sender private key> [flags]
+
+Flags:
+      --create              Whether or not the account should be created
+      --endpoint string     endpoint to send the transaction to (https / memory address)
+  -h, --help                help for payment
+      --network-id string   network id (default "sebak-test-network")
+```
 
 ## `sebak version`
 
