@@ -117,7 +117,7 @@ This command allows to interact with the network through the CLI interface.
 Currently, only payment is implemented, with account creation being an option of payment:
 ```
 Usage:
-  ./sebak wallet payment <receiver pubkey> <amount> <sender private key> [flags]
+  ./sebak wallet payment <receiver pubkey> <amount> <sender secret seed> [flags]
 
 Flags:
       --create              Whether or not the account should be created
