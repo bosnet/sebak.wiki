@@ -16,7 +16,9 @@ As we introduced, to compose network is the making small group of nodes, *quorum
     - quorum #0: node0, node1, node2, **node3**, **node4**
     - quorum #1: **node3**, **node4**, node5, node6, node7
 
- "quorum #0" and "quorum #1" have same nodes, "node3", "node4", these composition of *quorum*, we call, *quorum intersection* and the common nodes is *quorum intersected nodes*. Without *quorum* intersection, the network can not make agreement. In this page, we will introduce a example for one *quorum* and 3 nodes.
+"quorum #0" and "quorum #1" have same nodes, "node3", "node4", these composition of *quorum*, we call, *quorum intersection* and the common nodes is *quorum intersected nodes*. Without *quorum* intersection, the network can not make agreement. In this page, we will introduce a example for one *quorum* and 3 nodes.
+
+The `network-id` is `this-is-test-sebak-network`.
 
 # Generate Genesis Block
 
@@ -36,7 +38,7 @@ $ sebak key generate
 The *public address* will be for genesis block and its account. Now you can generate genesis block like below.
 
 ```
-$ sebak genesis GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
+$ sebak genesis --network-id "this-is-test-sebak-network" GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
 successfully created genesis block
 ```
 > You can also check the usage of `sebak key generate` in [SEBAK Commands](SEBAK-Commands#sebak-genesis).
@@ -85,7 +87,7 @@ $ sebak node \
     --tls-cert "sebak.crt" \
     --storage "file:///tmp/db-n0" \
     --secret-seed SCN4NSV5SVHIZWUDJFT4Z5FFVHO3TFRTOIBQLHMNPAZJ37K5A2YFSCBM \
-    --validator "https://localhost:12346?address=GDPQ2LBYP3RL3O675H2N5IEYM6PRJNUA5QFMKXIHGTKEB5KS5T3KHFA2 https://localhost:12347?address=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6" \
+    --validators "https://localhost:12346?address=GDPQ2LBYP3RL3O675H2N5IEYM6PRJNUA5QFMKXIHGTKEB5KS5T3KHFA2 https://localhost:12347?address=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6" \
     --log-level debug \
 ```
 
@@ -98,7 +100,7 @@ $ sebak node \
     --tls-cert "sebak.crt" \
     --storage "file:///tmp/db-n1" \
     --secret-seed SBGJDQ2J4PIYU7JVGKIBLNF6X3DOEVW3I4W2T77M2B47X2MPSUNXZ7T7 \
-    --validator "https://localhost:12345?address=GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F https://localhost:12347?address=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6" \
+    --validators "https://localhost:12345?address=GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F https://localhost:12347?address=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6" \
     --log-level debug \
 ```
 
@@ -111,7 +113,7 @@ $ sebak node \
     --tls-cert "sebak.crt" \
     --storage "file:///tmp/db-n2" \
     --secret-seed SDQKKG2MBSAXVLUE5JFNM7MXQ7MV7WPRIEOS7U7KLWFDKYDKXTLSSRTC \
-    --validator "https://localhost:12345?address=GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F https://localhost:12346?address=GDPQ2LBYP3RL3O675H2N5IEYM6PRJNUA5QFMKXIHGTKEB5KS5T3KHFA2" \
+    --validators "https://localhost:12345?address=GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F https://localhost:12346?address=GDPQ2LBYP3RL3O675H2N5IEYM6PRJNUA5QFMKXIHGTKEB5KS5T3KHFA2" \
     --log-level debug \
 ```
 
