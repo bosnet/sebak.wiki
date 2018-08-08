@@ -18,10 +18,10 @@ When some nodes do not run normally, the round is needed to select a normal node
 1. The proposer is n'th validator
 
 ```go
-func CalculateProposer(blockHeight int, round int) string {
+func CalculateProposer(blockHeight int, roundNumber int) string {
 	candidates := sort.StringSlice(nr.connectionManager.RoundCandidates())
 	candidates.Sort()
 
-	return candidates[(blockHeight + round)%len(candidates)]
+	return candidates[(blockHeight + roundNumber)%len(candidates)]
 }
 ```
