@@ -3,7 +3,7 @@
 There are two protocols for consensus. One is `ISAAC` and another is `Transaction Protocol`.
 
 ## `ISAAC`
-The `ISAAC` is a consensus protocol based on FBA. 
+The `ISAAC` is a consensus protocol based on BFT. 
 
 ### `INIT`
 Proposed or received a block.
