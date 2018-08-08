@@ -30,14 +30,15 @@ Confirmed the proposed block
 
 ### `SIGN` → `ACCEPT`
 1. Each node receives ballots.
-   * When the number of `SIGN` ballots with `Yes` voting hole is bigger than +2/3 of validators, voting state transitions `SIGN` to `ACCEPT`.
-   * When the number of `SIGN` ballots with `No` voting hole is bigger than +1/3 of validators, the round number is increased and the voting process restarts.
-1. The node broadcasts a ballot with `ACCEPT` state and `Yes` voting hole.
+   * When the number of `SIGN` ballots with `Yes` voting hole is bigger than +2/3 of validators, voting state transitions `SIGN` to `ACCEPT` and voting hole is `Yes`.
+   * When the number of `SIGN` ballots with `No` voting hole is bigger than +1/3 of validators, voting state transitions `SIGN` to `ACCEPT` and voting hole is `No`.
+1. The node broadcasts a ballot with the voting state and the voting hole.
 1. When the `SIGN` time is over, the round number is increased and the voting process restarts.
 
 ### `ACCEPT` → `ALL-CONFIRM`
 1. Each node receives ballots.
-1. When the number of `ACCEPT` ballots with `Yes` voting hole is bigger than +2/3 of validators, voting state transitions `ACCEPT` to `ALL-CONFIRM`.
+   * When the number of `ACCEPT` ballots with `Yes` voting hole is bigger than +2/3 of validators, voting state transitions `ACCEPT` to `ALL-CONFIRM`.
+   * When the number of `ACCEPT` ballots with `No` voting hole is bigger than +1/3 of validators, the round number is increased and the voting process restarts.
 1. When the `ACCEPT` time is over, the round number is increased and the voting process restarts.
 
 ### `ALL-CONFIRM` → `INIT`
