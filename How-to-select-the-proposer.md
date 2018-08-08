@@ -12,8 +12,6 @@ When some nodes do not run normally, the round is needed to select a normal node
 ## Select Proposer Function
 
 1. Sorting validators by valiator address alphabetically.
-1. Generating string of "{block height string} + '+' + {round number string}".
-1. Changing the string to the hash(byte array).
 1. `n` = (block height + round number) mod len(validators)
 1. The proposer is n'th validator
 
