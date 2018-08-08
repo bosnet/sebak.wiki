@@ -7,3 +7,4 @@
 ### Documents
 
 * [How ISAAC Consensus Protocol Works](How-ISAAC-Consensus-Protocol-Works)
+* [How to select the proposer](How-to-select-the-proposer)
