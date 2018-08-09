@@ -5,6 +5,5 @@
 1. [Testnet](Testnet)
 
 ### Documents
-
-* [How ISAAC Consensus Protocol Works](How-ISAAC-Consensus-Protocol-Works)
+* [How the consensus protocol works](How-the-consensus-protocol-works)
 * [How to select the proposer](How-to-select-the-proposer)
