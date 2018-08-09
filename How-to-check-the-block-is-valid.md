@@ -29,14 +29,13 @@ It will be updated soon.
 The transaction format is valid if,
 1. the sender's public address is valid,
 2. the format of checkpoint is valid,
-3. the transaction fee is less than the agreed fee in the network and
+3. the transaction fee is at least equal to the agreed fee in the network and
 4. all operations in the transaction are valid
 
 ### Content Validation
 The transaction content is valid if,
-1. the transaction has not been included in the whole blocks,
-2. there are more than one transaction from one account and
-3. the account does not have enough balance to pay for the transaction.
+1. there are more than one transaction from one account and
+1. the account has enough balance to pay for the transaction.
 
 ## Previous ConsensusResult Validation
 
