@@ -20,7 +20,7 @@ Confirmed the proposed block
 ## Voting Process
 
 ### `INIT` → `SIGN`
-1. [The proposer](How-to-select-the-proposer) of this round broadcast a ballot with a block and voting state is `INIT`
+1. [The proposer](How-to-select-the-proposer) of this round broadcasts a ballot with a block and voting state is `INIT`
 1. The other nodes wait for the block.
 1. A little bit later, whole nodes have the proposed block.
 1. Each node checks [the block is valid](How-to-check-the-block-is-valid).
@@ -46,4 +46,4 @@ Confirmed the proposed block
 1. The height is increased and the voting process restarts.
 
 ## Transaction Protocol
-1. Transactions are shared in `Transaction Protocol`[How-to-transactoins-shared]
+1. Transactions are shared in `Transaction Protocol`[How-to-transactions-shared]
