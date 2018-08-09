@@ -1,21 +1,18 @@
 # Consensus Protocol
 
-There are two protocols for consensus. One is `ISAAC` and another is `Transaction Protocol`.
+There are two protocols for consensus. One is `ISAAC` protocol and another is `Transaction Protocol`.
 
-## `ISAAC`
-The `ISAAC` is a consensus protocol based on BFT. 
+## `ISAAC` Protocol
+The `ISAAC` is a consensus protocol based on BFT.
 
-### `INIT`
-Proposed or received a block.
+## Voting States
+1. `INIT` - Proposed or received a block.
 
-### `SIGN`
-Checked that the proposed block is valid by itself
+1. `SIGN` - Checked that the proposed block is valid by itself
 
-### `ACCEPT`
-Checked that the proposed block is valid by validators
+1. `ACCEPT` - Checked that the proposed block is valid by validators
 
-### `ALL-CONFIRM`
-Confirmed the proposed block
+1. `ALL-CONFIRM` - Confirmed the proposed block
 
 ## Voting Process
 
