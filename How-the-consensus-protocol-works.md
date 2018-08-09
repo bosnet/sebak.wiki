@@ -46,4 +46,4 @@ Confirmed the proposed block
 1. The height is increased and the voting process restarts.
 
 ## Transaction Protocol
-1. Transactions are shared in `Transaction Protocol`[How-to-transactions-shared]
+1. [`Transaction Protocol`](How-to-transactions-shared) is a protocol for sharing transactions between the nodes.
