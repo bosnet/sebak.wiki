@@ -7,3 +7,4 @@
 ### Documents
 * [How the consensus protocol works](How-the-consensus-protocol-works)
 * [How to select the proposer](How-to-select-the-proposer)
+* [How to check the block is valid](How-to-check-the-block-is-valid)
