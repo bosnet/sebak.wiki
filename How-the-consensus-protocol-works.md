@@ -6,13 +6,13 @@ There are two protocols for consensus. One is `ISAAC` protocol and another is `T
 The `ISAAC` is a consensus protocol based on `PBFT`.
 
 ## Voting States
-1. `INIT` - Proposed or received a block.
+1. `INIT` - Proposed or received a ballot with transactions.
 
-1. `SIGN` - Checked that the proposed block is valid by itself.
+1. `SIGN` - Checked that the ballot is valid by itself.
 
-1. `ACCEPT` - Checked that the proposed block is valid by validators.
+1. `ACCEPT` - Checked that the ballot is valid by validators.
 
-1. `ALL-CONFIRM` - Confirmed the proposed block.
+1. `ALL-CONFIRM` - Confirmed block with the valid transactions in the ballot.
 
 ## Voting Process
 
