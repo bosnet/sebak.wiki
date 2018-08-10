@@ -53,4 +53,4 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 1. The voting process restarts from `INIT`.
 
 ## Transaction Protocol
-1. [`Transaction Protocol`](How-to-transactions-shared) is a protocol for sharing transactions between the nodes.
+1. [`Transaction Protocol`](How-transactions-are-shared) is a protocol for sharing transactions between the nodes.
