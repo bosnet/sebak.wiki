@@ -12,7 +12,7 @@ Transaction Protocol is used for sharing transactions.
     * If well-formed, it goes to the next step.
     * If malformed, it discards the transaction and stops this process.
 1. If the same transaction is already in the transaction pool, it stops this process.
-1. The node validates the transaction.
+1. The node [validates](How-to-check-a-ballot-is-valid) the transaction.
     * If valid, it is stored in transaction pool.
     * If invalid, it discards the transaction and stops this process.
 1. The node broadcasts the transaction message to all nodes except for the sender.
