@@ -48,7 +48,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 - When the `ACCEPT` timer is over, the round number is increased and the voting process restarts from `INIT`.
 
 ### `ALL-CONFIRM` → `INIT`
-1. Each node saves the proposed block.
+1. Each node confirms and saves the proposed block.
 1. The height is increased and the round number is initialized to zero.
 1. The voting process restarts from `INIT`.
 
