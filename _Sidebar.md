@@ -6,5 +6,6 @@
 
 ### Documents
 * [How the consensus protocol works](How-the-consensus-protocol-works)
+* [How to transactions shared](How-to-transactions-shared)
 * [How to select the proposer](How-to-select-the-proposer)
 * [How to check a ballot is valid](How-to-check-a-ballot-is-valid)
