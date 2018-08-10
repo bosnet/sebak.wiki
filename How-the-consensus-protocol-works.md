@@ -37,8 +37,8 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 1. The node resets the timer to 2 sec.
 1. Whenever the timer expires in following step, the round number is increased and the voting process restarts from `INIT`.
 1. Each node receives ballots.
-   * When the number of `SIGN` ballots with `Yes` voting hole is bigger than +2/3 of validators, voting state transitions `SIGN` to `ACCEPT` and voting hole is `Yes`.
-   * When the number of `SIGN` ballots with `No` voting hole is bigger than +1/3 of validators, voting state transitions `SIGN` to `ACCEPT` and voting hole is `No`.
+   * When the number of `SIGN` ballots with `Yes` voting hole is bigger than 2/3 of validators, voting state transitions `SIGN` to `ACCEPT` and voting hole is `Yes`.
+   * When the number of `SIGN` ballots with `No` voting hole is bigger than 1/3 of validators, voting state transitions `SIGN` to `ACCEPT` and voting hole is `No`.
 1. The node broadcasts a ballot with the voting state and the voting hole.
 1. It goes to the next step.
 
@@ -46,8 +46,8 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 1. The node resets the timer to 2 sec.
 1. Whenever the timer expires in following step, the round number is increased and the voting process restarts from `INIT`.
 1. Each node receives ballots.
-   * When the number of `ACCEPT` ballots with `Yes` voting hole is bigger than +2/3 of validators, voting state transitions `ACCEPT` to `ALL-CONFIRM`.
-   * When the number of `ACCEPT` ballots with `No` voting hole is bigger than +1/3 of validators, the round number is increased and the voting process restarts.
+   * When the number of `ACCEPT` ballots with `Yes` voting hole is bigger than 2/3 of validators, voting state transitions `ACCEPT` to `ALL-CONFIRM`.
+   * When the number of `ACCEPT` ballots with `No` voting hole is bigger than 1/3 of validators, the round number is increased and the voting process restarts.
 1. It goes to the next step.
 
 ### `ALL-CONFIRM` → `INIT`
