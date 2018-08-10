@@ -21,7 +21,8 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 * If the node has previous block, it goes to the next step with previous block height and zero round.
 
 ### `INIT` → `SIGN`
-1. Set the `INIT` timer to 3 sec.
+1. The node sets a timer to 3 sec.
+1. Whenever the timer expires in following step, the round number is increased and the voting process restarts from `INIT`.
 1. Propose block step proceeds as follows.
    * [The proposer](How-to-select-the-proposer) of this round broadcasts a ballot.
        * A ballot includes valid transaction hashes with voting state `INIT`
@@ -30,32 +31,30 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 1. Each node checks [the ballot is valid](How-to-check-a-ballot-is-valid).
    * If the ballot is valid, the node broadcasts a ballot with `SIGN` state and `Yes` voting hole.
    * If the ballot is invalid, the node broadcasts a ballot with `SIGN` state and `No` voting hole.
-
-- When the `INIT` timer is over, the round number is increased and the voting process restarts from `INIT`.
+1. The timer is set to infinite and it goes to the next step.
 
 ### `SIGN` → `ACCEPT`
-1. Set the `SIGN` timer to 3 sec.
-
+1. The node resets the timer to 3 sec.
+1. Whenever the timer expires in following step, the round number is increased and the voting process restarts from `INIT`.
 1. Each node receives ballots.
    * When the number of `SIGN` ballots with `Yes` voting hole is bigger than +2/3 of validators, voting state transitions `SIGN` to `ACCEPT` and voting hole is `Yes`.
    * When the number of `SIGN` ballots with `No` voting hole is bigger than +1/3 of validators, voting state transitions `SIGN` to `ACCEPT` and voting hole is `No`.
-
 1. The node broadcasts a ballot with the voting state and the voting hole.
-
-* When the `SIGN` timer is over, the round number is increased and the voting process restarts from `INIT`.
+1. It goes to the next step.
 
 ### `ACCEPT` → `ALL-CONFIRM`
-1. Set the `ACCEPT` timer to 3 sec.
+1. The node resets the timer to 3 sec.
+1. Whenever the timer expires in following step, the round number is increased and the voting process restarts from `INIT`.
 1. Each node receives ballots.
    * When the number of `ACCEPT` ballots with `Yes` voting hole is bigger than +2/3 of validators, voting state transitions `ACCEPT` to `ALL-CONFIRM`.
    * When the number of `ACCEPT` ballots with `No` voting hole is bigger than +1/3 of validators, the round number is increased and the voting process restarts.
-- When the `ACCEPT` timer is over, the round number is increased and the voting process restarts from `INIT`.
+1. It goes to the next step.
 
 ### `ALL-CONFIRM` → `INIT`
-1. Each node confirms and saves the proposed block.
-1. Each node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
+1. The node confirms and saves the proposed block.
+1. The node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
 1. The block height is increased and the round number is initialized to zero.
-1. The voting process restarts from `INIT`.
+1. It goes back to `INIT` → `SIGN`
 
 ## Transaction Protocol
 1. [`Transaction Protocol`](How-transactions-are-shared) is a protocol for sharing transactions between the nodes.
