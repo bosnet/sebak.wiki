@@ -49,6 +49,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 ### `ALL-CONFIRM` → `INIT`
 1. Each node confirms and saves the proposed block.
+1. Each node filters invalid transactions in the transaction pool.
 1. The height is increased and the round number is initialized to zero.
 1. The voting process restarts from `INIT`.
 
