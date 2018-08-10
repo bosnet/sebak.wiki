@@ -16,10 +16,11 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 ## Voting Process
 
+### Start
+* At the beginning of the network, the genesis block is saved with zero block height and zero round.
+* If the node has previous block, it goes to the next step with previous block height and zero round.
+
 ### `INIT` → `SIGN`
-1. Start
-   * At the beginning of the network, the genesis block is saved with zero block height and zero round.
-   * If the node has previous block, it goes to the next step with previous block height and zero round.
 1. Set the `INIT` timer to 3 sec.
 1. Propose block step proceeds as follows.
    * [The proposer](How-to-select-the-proposer) of this round broadcasts a ballot.
