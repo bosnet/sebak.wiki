@@ -16,3 +16,5 @@ A transaction is valid if,
 1. it has unknown checkpoint,
 1. the account has enough balance to pay for the transaction and
 1. there is no target account.
+
+* If a transaction is not included in the transaction pool, then the node requests it to the proposer.
