@@ -4,11 +4,11 @@ A node must check the validity of the ballot with transactions from proposer(Ple
 
 ## Ballot Structure
 
-When a ballot is made by the proposer, it has `transactions` and `valid transactions`. The `valid transactions` set is a subset of `transactions`.
+When a ballot is made by the proposer, it has `valid transactions`.
 
 ### Received Ballot Validation
 
-A ballot is valid if all transactions in `valid transactions` set are passed the validation check by itself.
+A ballot is valid if all transactions are passed the validation check by itself.
 
 ### Transaction Validation
 
