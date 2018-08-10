@@ -1,4 +1,4 @@
-A node must check the validity of the ballot with transactions from proposer(Please refer to [How the consensus protocol works](How-the-consensus-protocol-works)). This is because only valid ballot must be agreed and confirmed.
+A node must validate the ballot with transactions from proposer(Please refer to [How the consensus protocol works](How-the-consensus-protocol-works)). This is because only valid ballot must be agreed and confirmed.
 
 ## Ballot Structure
 
