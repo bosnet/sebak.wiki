@@ -22,7 +22,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
    * [The proposer](How-to-select-the-proposer) of this round broadcasts a ballot.
        * A ballot includes valid transaction hashes with voting state `INIT`
    * The other nodes wait for the ballot.
-   * A little bit later, whole nodes have the proposed block.
+   * A little bit later, all nodes have the proposed block.
 1. Each node checks [the ballot is valid](How-to-check-a-ballot-is-valid).
    * If the ballot is valid, the node broadcasts a ballot with `SIGN` state and `Yes` voting hole.
    * If the ballot is invalid, the node broadcasts a ballot with `SIGN` state and `No` voting hole.
