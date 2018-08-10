@@ -20,7 +20,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 1. Set the `INIT` timer to 3 sec.
 1. Propose block step proceeds as follows.
    * [The proposer](How-to-select-the-proposer) of this round broadcasts a ballot.
-       * A ballot include transaction hashes and valid transaction hashes with voting state `INIT`
+       * A ballot includes valid transaction hashes with voting state `INIT`
    * The other nodes wait for the ballot.
    * A little bit later, whole nodes have the proposed block.
 1. Each node checks [the ballot is valid](How-to-check-a-ballot-is-valid).
