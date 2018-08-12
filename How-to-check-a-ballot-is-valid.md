@@ -11,8 +11,6 @@ A ballot is valid if all transactions are passed the validation check by itself.
 ### Transaction Validation
 
 A transaction is valid if,
-1. it has unknown checkpoint,
-1. the account has enough balance to pay for the transaction and
-1. there is no target account.
-
-* If a transaction is not included in the transaction pool, then the node requests it to the proposer.
+1. it has valid checkpoint,
+1. the source account has enough balance to pay for the transaction and
+1. it's `Operation`s are valid
