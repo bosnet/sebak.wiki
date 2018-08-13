@@ -58,7 +58,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 * If the node has previous block, it goes `INIT`
 
 ### `INIT`
-1. The block height is the height of previous block + 1 and the round number is zero.
+1. The block height is (the height of previous block) + 1 and the round number is zero.
 1. The node sets the `INIT` timer to TIMEOUT_INIT.
 1. Propose transactions state proceeds as follows.
    * [The proposer](How-to-select-the-proposer) of this round broadcasts a B(`INIT`, `YES`).
