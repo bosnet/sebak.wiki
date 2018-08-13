@@ -1,3 +1,4 @@
+
 # Consensus Protocol
 
 There are two protocols for consensus. One is `ISAAC` protocol and another is `Transaction Protocol`.
@@ -14,47 +15,94 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 1. `ALL-CONFIRM` - Confirmed block with the valid transactions in the ballot.
 
+## Voting Hole
+
+1. `YES` - Agree
+
+1. `NO` - Disagree
+
+1. `NIL` - Using if timeout or nothing in transaction pool
+
+## Terms
+
+* TIMEOUT_INIT - The timeout for `INIT` state. The default value is 2 sec.
+
+* TIMEOUT_SIGN - The timeout for `SIGN` state. The default value is 2 sec.
+
+* TIMEOUT_ACCEPT - The timeout for `ACCEPT` state. The default value is 2 sec.
+
+* TIMEOUT_GATHER_TRANSACTIONS - The timeout for gathering transactions. The default value is 2 sec.
+
+* B(Voting State, Voting Hole) - A ballot with voting state and voting hole.
+
+* B(H, R, S) - A ballot with H height, R round and S state.
+
+* N(H, R, S) - A node with H height, R round and S state.
+
+### Examples
+
+* B(`INIT`, `YES`) - A ballot with voting state `INIT` and voting hole `YES`.
+
+* B(`SIGN`, `NO`) - A ballot with voting state `INIT` and voting hole `NO`.
+
+* B(`ACCEPT`, `NIL`) - A ballot with voting state `INIT` and voting hole `NIL`.
+
+* B(H+1, R, `INIT`) - A ballot with H+1 height, R round and `INIT` state.
+
+* N(H, R+1, `SIGN`) - A node with H height, R+1 round and `SIGN` state.
+
 ## Voting Process
 
-### Start
+### Network Start
 * At the beginning of the network, the genesis block is saved with zero block height and zero round.
-* If the node has previous block, it goes to the next step with previous block height and zero round.
+* If the node has previous block, it goes `INIT`
 
-### `INIT` → `SIGN`
-1. The node sets a timer to 2 sec.
-1. Whenever the timer expires in following step, the round number is increased and the voting process restarts from `INIT`.
-1. Propose block step proceeds as follows.
-   * [The proposer](How-to-select-the-proposer) of this round broadcasts a ballot.
-       * A ballot includes valid transaction hashes with voting state `INIT`
-   * The other nodes wait for the ballot.
-   * A little bit later, all nodes have the proposed block.
-1. Each node checks [the ballot is valid](How-to-check-a-ballot-is-valid).
-   * If the ballot is valid, the node broadcasts a ballot with `SIGN` state and `Yes` voting hole.
-   * If the ballot is invalid, the node broadcasts a ballot with `SIGN` state and `No` voting hole.
-1. The timer is set to infinite and it goes to the next step.
+### `INIT`
+1. The block height is the height of previous block + 1 and the round number is zero.
+1. The node sets the `INIT` timer to TIMEOUT_INIT.
+1. Propose transactions state proceeds as follows.
+   * [The proposer](How-to-select-the-proposer) of this round broadcasts a B(`INIT`, `YES`).
+       * The ballot includes valid transaction hashes.
+   * The other nodes wait for and receive the B(`INIT`, `YES`).
+   * If the timer expires, the node goes to the next state with B(`INIT`, `NIL`).
+1. Assume that all nodes have the proposed transactions(include `NIL`).
+1. The `INIT` timer is removed and the node goes to the next state.
 
-### `SIGN` → `ACCEPT`
-1. The node resets the timer to 2 sec.
-1. Whenever the timer expires in following step, the round number is increased and the voting process restarts from `INIT`.
-1. Each node receives ballots.
-   * When the number of `SIGN` ballots with `Yes` voting hole is bigger than 2/3 of validators, voting state transitions `SIGN` to `ACCEPT` and voting hole is `Yes`.
-   * When the number of `SIGN` ballots with `No` voting hole is bigger than 1/3 of validators, voting state transitions `SIGN` to `ACCEPT` and voting hole is `No`.
-1. The node broadcasts a ballot with the voting state and the voting hole.
-1. It goes to the next step.
+### `SIGN`
+1. The node sets the `SIGN` timer to TIMEOUT_SIGN.
+1. Whenever the timer expires in following state, the node broadcasts B(`SIGN`, `NIL`) and goes to the next state.
+1. The node checks [the ballot is valid](How-to-check-a-ballot-is-valid).
+   * If the ballot is valid, the node broadcasts B(`SIGN`, `YES`).
+   * If the ballot is invalid, the node broadcasts B(`SIGN`, `NO`).
+   * If the ballot is `NIL`, the node broadcasts B(`SIGN`, `NIL`).
+1. Each node receives ballots and goes to the next state when,
+   * the number of B(`SIGN`, `YES`) is bigger than 2/3 of validators.
+   * the number of B(`SIGN`, `NO`) is bigger than 1/3 of validators.
+   * the number of B(`SIGN`, `NIL`) is bigger than 2/3 of validators.
 
-### `ACCEPT` → `ALL-CONFIRM`
-1. The node resets the timer to 2 sec.
-1. Whenever the timer expires in following step, the round number is increased and the voting process restarts from `INIT`.
-1. Each node receives ballots.
-   * When the number of `ACCEPT` ballots with `Yes` voting hole is bigger than 2/3 of validators, voting state transitions `ACCEPT` to `ALL-CONFIRM`.
-   * When the number of `ACCEPT` ballots with `No` voting hole is bigger than 1/3 of validators, the round number is increased and the voting process restarts.
-1. It goes to the next step.
+### `ACCEPT`
+1. The node sets the `ACCEPT` timer to TIMEOUT_ACCEPT.
+1. If the number of,
+   * B(`SIGN`, `YES`) is bigger than 2/3 of validators, the next ballot is B(`ACCEPT`, `YES`).
+   * B(`SIGN`, `NO`) is bigger than 1/3 of validators, the next ballot is B(`ACCEPT`, `NO`).
+   * B(`SIGN`, `NIL`) is bigger than 2/3 of validators, the next ballot is B(`ACCEPT`, `NIL`).
+1. The node broadcasts the next ballot.
+1. Whenever the timer expires in following state, the node broadcasts B(`ACCEPT`, `NIL`) and goes to the next state.
+1. Each node receives ballots and goes to the next state when,
+   * the number of B(`ACCEPT`, `YES`) is bigger than 2/3 of validators.
+   * the number of B(`ACCEPT`, `NO`) is bigger than 1/3 of validators.
+   * the number of B(`ACCEPT`, `NIL`) is bigger than 2/3 of validators.
+1. It goes to the next state.
 
-### `ALL-CONFIRM` → `INIT`
-1. The node confirms and saves the proposed block.
-1. The node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
-1. The block height is increased and the round number is initialized to zero.
-1. It goes back to `INIT` → `SIGN`
+### `ALL-CONFIRM`
+1. If the number of
+   * B(`ALL-COMFIRM`, `YES`) is bigger than 2/3 of validators,
+      * The node confirms and saves the block with proposed transactions.
+      *  The node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
+   * B(`ALL-COMFIRM`, `NO`) is bigger than 1/3 of validators or B(`ALL-COMFIRM`, `NIL`) is bigger than 2/3 of validators,
+      * The node confirms and saves the block with `NIL`
+1. The node waits for TIMEOUT_GATHER_TRANSACTIONS to gather transactions for the next block.
+1. It goes back to `INIT`
 
 ## Transaction Protocol
 1. [`Transaction Protocol`](How-transactions-are-shared) is a protocol for sharing transactions between the nodes.
