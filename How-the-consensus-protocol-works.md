@@ -76,30 +76,30 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
    * If the ballot is invalid, the node broadcasts B(`SIGN`, `NO`).
    * If the ballot is `NIL`, the node broadcasts B(`SIGN`, `NIL`).
 1. Each node receives ballots and goes to the next state when,
-   * the number of B(`SIGN`, `YES`) is bigger than 2/3 of validators.
-   * the number of B(`SIGN`, `NO`) is bigger than 1/3 of validators.
-   * the number of B(`SIGN`, `NIL`) is bigger than 2/3 of validators.
+   * the number of B(`SIGN`, `YES`) is greater than or equal to 2/3 of validators.
+   * the number of B(`SIGN`, `NIL`) is greater than 1/3 of validators.
+   * the number of B(`SIGN`, `NO`) and B(`SIGN`, `NIL`) is greater than 1/3 of validators.
 
 ### `ACCEPT`
 1. The node sets the `ACCEPT` timer to TIMEOUT_ACCEPT.
 1. If the number of,
-   * B(`SIGN`, `YES`) is bigger than 2/3 of validators, the next ballot is B(`ACCEPT`, `YES`).
-   * B(`SIGN`, `NO`) is bigger than 1/3 of validators, the next ballot is B(`ACCEPT`, `NO`).
-   * B(`SIGN`, `NIL`) is bigger than 2/3 of validators, the next ballot is B(`ACCEPT`, `NIL`).
+   * B(`SIGN`, `YES`) is greater than or equal to 2/3 of validators, the next ballot is B(`ACCEPT`, `YES`).
+   * B(`SIGN`, `NIL`) is greater than 1/3 of validators, the next ballot is B(`ACCEPT`, `NIL`).
+   * B(`SIGN`, `NO`) and B(`SIGN`, `NIL`) is greater than 1/3 of validators, the next ballot is B(`ACCEPT`, `NO`).
 1. The node broadcasts the next ballot.
 1. Whenever the timer expires in following state, the node broadcasts B(`ACCEPT`, `NIL`) and goes to the next state.
 1. Each node receives ballots and goes to the next state when,
-   * the number of B(`ACCEPT`, `YES`) is bigger than 2/3 of validators.
-   * the number of B(`ACCEPT`, `NO`) is bigger than 1/3 of validators.
-   * the number of B(`ACCEPT`, `NIL`) is bigger than 2/3 of validators.
+   * the number of B(`ACCEPT`, `YES`) is greater than or equal to 2/3 of validators.
+   * the number of B(`ACCEPT`, `NIL`) is greater than 1/3 of validators.
+   * the number of B(`ACCEPT`, `NO`) and B(`ACCEPT`, `NIL`) is greater than 1/3 of validators.
 1. It goes to the next state.
 
 ### `ALL-CONFIRM`
 1. If the number of
-   * B(`ALL-COMFIRM`, `YES`) is bigger than 2/3 of validators,
+   * B(`ALL-COMFIRM`, `YES`) is greater than 2/3 of validators,
       * The node confirms and saves the block with proposed transactions.
-      *  The node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
-   * B(`ALL-COMFIRM`, `NO`) is bigger than 1/3 of validators or B(`ALL-COMFIRM`, `NIL`) is bigger than 2/3 of validators,
+      * The node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
+   * B(`ALL-COMFIRM`, `NO`) and B(`ALL-COMFIRM`, `NIL`) is greater than 1/3 of validators,
       * The node confirms and saves the block with empty transactions
 1. The node waits for TIMEOUT_GATHER_TRANSACTIONS to gather transactions for the next block.
 1. It goes back to `INIT`
