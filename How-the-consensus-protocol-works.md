@@ -21,7 +21,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 1. `NO` - Disagree
 
-1. `NIL` - Using if timeout or nothing in transaction pool
+1. `NIL` - Empty transactions or timeout
 
 ## Terms
 
