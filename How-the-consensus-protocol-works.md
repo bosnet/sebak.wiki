@@ -37,8 +37,6 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 * B(H, R, S) - A ballot with H height, R round and S state.
 
-* N(H, R, S) - A node with H height, R round and S state.
-
 ### Examples
 
 * B(`INIT`, `YES`) - A ballot with voting state `INIT` and voting hole `YES`.
@@ -48,8 +46,6 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 * B(`ACCEPT`, `NIL`) - A ballot with voting state `INIT` and voting hole `NIL`.
 
 * B(H+1, R, `INIT`) - A ballot with H+1 height, R round and `INIT` state.
-
-* N(H, R+1, `SIGN`) - A node with H height, R+1 round and `SIGN` state.
 
 ## Voting Process
 
