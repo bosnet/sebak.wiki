@@ -95,7 +95,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 ### `ALL-CONFIRM`
 1. Confirm and save the block.
-   * If the number of B(`ALL-COMFIRM`, `YES`) is greater than 2/3 of validators,
+   * If the number of B(`ACCEPT`, `YES`) is greater than 2/3 of validators,
       * The node confirms and saves the block with proposed transactions even though it is empty.
       * The node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
    * If the number of B(`ACCEPT`, `NO`) is greater than or equal to 2/3 of validators or
