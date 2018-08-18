@@ -94,12 +94,14 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 1. It goes to the next state.
 
 ### `ALL-CONFIRM`
-1. Confirm and save the block
+1. Confirm and save the block.
    * If the number of B(`ALL-COMFIRM`, `YES`) is greater than 2/3 of validators,
       * The node confirms and saves the block with proposed transactions even though it is empty.
       * The node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
-   * Else,
-      * The node confirms and saves the block with empty transactions
+   * If the number of B(`ACCEPT`, `NO`) is greater than or equal to 2/3 of validators or
+   * Even if the remaining votes are all B(`ACCEPT`, `YES`), when the number of B(`ACCEPT`, `YES`) does not exceed 2/3 of validators or
+   * Even if the remaining votes are all B(`ACCEPT`, `NO`), when the number of B(`ACCEPT`, `NO`) does not exceed 2/3 of validators,
+      * The node confirms and saves the block with empty transactions.
 1. The node waits for TIMEOUT_GATHER_TRANSACTIONS to gather transactions for the next block.
 1. It goes back to `INIT`
 
