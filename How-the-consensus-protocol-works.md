@@ -78,10 +78,12 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 ### `ACCEPT`
 1. The node sets the `ACCEPT` timer to TIMEOUT_ACCEPT.
-1. If the number of,
-   * B(`SIGN`, `YES`) is greater than or equal to 2/3 of validators, the next ballot is B(`ACCEPT`, `YES`).
-   * B(`SIGN`, `EXP`) is greater than 1/3 of validators, the next ballot is B(`ACCEPT`, `EXP`).
-   * B(`SIGN`, `NO`) or B(`SIGN`, `EXP`) is greater than 1/3 of validators, the next ballot is B(`ACCEPT`, `NO`).
+1. The next ballot
+   * If the number of B(`SIGN`, `YES`) is greater than or equal to 2/3 of validators, the next ballot is B(`ACCEPT`, `YES`).
+   * If the number of B(`SIGN`, `NO`) is greater than or equal to 2/3 of validators, the next ballot is B(`ACCEPT`, `NO`).
+   * If it is not possible to satisfy the above two conditions as follow, the next ballot is A(`ACCEPT`, `EXP`).
+      * Even if the remaining votes are all B(`SIGN`, `YES`), when the number of B(`SIGN`, `YES`) does not exceed 2/3 of validators.
+      * Even if the remaining votes are all B(`SIGN`, `NO`), when the number of B(`SIGN`, `NO`) does not exceed 2/3 of validators.
 1. The node broadcasts the next ballot.
 1. Whenever the timer expires in following state, the node broadcasts B(`ACCEPT`, `EXP`) and goes to the next state.
 1. Each node receives ballots and goes to the next state when,
