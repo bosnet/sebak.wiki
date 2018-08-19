@@ -69,7 +69,6 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 1. The node checks [the ballot is valid](How-to-check-a-ballot-is-valid).
    * If the ballot is valid, the node broadcasts B(`SIGN`, `YES`).
    * If the ballot is invalid, the node broadcasts B(`SIGN`, `NO`).
-   * If the ballot is `EXP`, the node broadcasts B(`SIGN`, `EXP`).
 1. Each node receives ballots and goes to the next state when,
    * the number of B(`SIGN`, `YES`) is greater than or equal to 2/3 of validators.
    * the number of B(`SIGN`, `NO`) is greater than or equal to 2/3 of validators.
