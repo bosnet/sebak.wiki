@@ -50,7 +50,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 ## Voting Process
 
 ### Network Start
-* At the beginning of the network, the genesis block is saved with zero block height and zero round.
+* At the beginning of the network, the genesis block is saved with block height 1.
 * If the node has previous block, it goes `INIT`
 
 ### `INIT`
