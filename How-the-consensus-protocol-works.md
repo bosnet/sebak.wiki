@@ -50,14 +50,13 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 ## Voting Process
 
 ### Network Start
-* At the beginning of the network, the genesis block is saved with block height 1.
-* If the node has previous block, it goes `INIT`
+* At the beginning of the network, the genesis block is saved with block height 1 and round 0.
+* The node start with `INIT` state, height 2 and round 0.
 
 ### `INIT`
-1. The block height is (the height of previous block) + 1.
 1. The timer is set to TIMEOUT_INIT.
 1. The steps to propose transactions are as follows.
-   * If the node is [proposer](How-to-select-the-proposer) of this height broadcasts a B(`INIT`, `YES`),
+   * If the node is [proposer](How-to-select-the-proposer) of this round broadcasts a B(`INIT`, `YES`),
       * The ballot includes valid transactions(only hashes) or empty transaction.
       * When it broadcasts the ballot, the node goes to the next state.
    * If the node is not proposer, it waits for and receive the B(`INIT`, `YES`).
@@ -80,16 +79,14 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 1. The node goes to the next state.
 
 ### `ACCEPT` -> `ALL-CONFIRM`
-1. Each node receives ballots and when,
-   * the number of B(`ACCEPT`, `YES`) is greater than or equal to 2/3 of validators,
-      * The node confirms and saves the block with proposed transactions even though it is empty.
-      * The node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
-   * If the number of B(`ACCEPT`, `NO`) is greater than or equal to 2/3 of validators or
-   * Even if the remaining votes are all B(`ACCEPT`, `YES`), when the number of B(`ACCEPT`, `YES`) does not exceed 2/3 of validators or
-   * Even if the remaining votes are all B(`ACCEPT`, `NO`), when the number of B(`ACCEPT`, `NO`) does not exceed 2/3 of validators,
-      * The node confirms and saves the block with empty transactions.
-1. The node waits for TIMEOUT_GATHER_TRANSACTIONS to gather transactions for the next block.
-1. It goes back to `INIT`
+1. Each node receives ballots and,
+   * if the number of B(`ACCEPT`, `YES`) is greater than or equal to 2/3 of validators,
+      1. the node confirms and saves the block with proposed transactions even though it is empty.
+      1. the node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
+      1. The node waits for TIMEOUT_GATHER_TRANSACTIONS to gather transactions for the next block.
+      1. It goes back to `INIT` state with height + 1 and round 0
+   * else,
+      * it goes back to `INIT` state with same height and round + 1
 
 ## Transaction Protocol
 1. [`Transaction Protocol`](How-transactions-are-shared) is a protocol for sharing transactions between the nodes.
