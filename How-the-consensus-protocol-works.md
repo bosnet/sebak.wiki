@@ -84,15 +84,13 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
    * if the number of B(`ACCEPT`, `YES`) is greater than or equal to 2/3 of validators, the node goes to the next state.
    * if it is not possible to satisfy the above condition, the node goes back to `INIT` state with same height and round + 1. The specific case is,
       * even if the remaining votes are all B(`ACCEPT`, `YES`), when the number of B(`ACCEPT`, `YES`) does not exceed 2/3 of validators.
-      * even if the remaining votes are all B(`ACCEPT`, `NO`), when the number of B(`ACCEPT`, `NO`) does not exceed 2/3 of validators.,
-      1. The node goes back to `INIT` state with same height and round + 1
-   * when the timer expires, the node goes back to `INIT` state with same height and round + 1
+      * even if the remaining votes are all B(`ACCEPT`, `NO`), when the number of B(`ACCEPT`, `NO`) does not exceed 2/3 of validators.
+   * when the timer expires, the node goes back to `INIT` state with same height and round + 1.
 
 ### `ALL-CONFIRM`
 1. the node confirms and saves the block with proposed transactions even though it is empty.
 1. the node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
 1. The node waits for TIMEOUT_GATHER_TRANSACTIONS to gather transactions for the next block.
-   * TIMEOUT_GATHER_TRANSACTIONS is automated calculated
 1. It goes to `INIT` state with height + 1 and round 0
 
 ## Transaction Protocol
