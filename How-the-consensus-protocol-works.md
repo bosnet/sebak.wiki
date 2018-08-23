@@ -80,7 +80,6 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 1. The node goes to the next state.
 
 ### `ACCEPT` -> `ALL-CONFIRM`
-1. The timer is reset to TIMEOUT_ACCEPT.
 1. Each node receives ballots and when,
    * the number of B(`ACCEPT`, `YES`) is greater than or equal to 2/3 of validators,
       * The node confirms and saves the block with proposed transactions even though it is empty.
