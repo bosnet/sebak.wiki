@@ -55,48 +55,34 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 ### `INIT`
 1. The block height is (the height of previous block) + 1.
-1. The node sets the `INIT` timer to TIMEOUT_INIT.
+1. The timer is set to TIMEOUT_INIT.
 1. The steps to propose transactions are as follows.
-   * [The proposer](How-to-select-the-proposer) of this height broadcasts a B(`INIT`, `YES`).
-       * The ballot includes valid transactions(only hashes) or empty transaction.
-   * The other nodes wait for and receive the B(`INIT`, `YES`).
-   * If the timer expires, the node goes to the next state after broadcasting B(`INIT`, `EXP`).
-1. The `INIT` timer is removed and the node goes to the next state.
+   * If the node is [proposer](How-to-select-the-proposer) of this height broadcasts a B(`INIT`, `YES`),
+      * The ballot includes valid transactions(only hashes) or empty transaction.
+      * When it broadcasts the ballot, the node goes to the next state.
+   * If the node is not proposer, it waits for and receive the B(`INIT`, `YES`).
+      * When it receives the ballot, the node goes to the next state.
+   * When the timer expires, the node goes to the next state.
 
 ### `SIGN`
-1. The node sets the `SIGN` timer to TIMEOUT_SIGN.
-1. Whenever the timer expires in following state, the node broadcasts B(`SIGN`, `EXP`) and goes to the next state.
-1. The node checks [the ballot is valid](How-to-check-a-ballot-is-valid).
-   * If the ballot is valid, the node broadcasts B(`SIGN`, `YES`).
-   * If the ballot is invalid, the node broadcasts B(`SIGN`, `NO`).
-1. Each node receives ballots and goes to the next state when,
-   * the number of B(`SIGN`, `YES`) is greater than or equal to 2/3 of validators.
-   * the number of B(`SIGN`, `NO`) is greater than or equal to 2/3 of validators.
-   * it is not possible to satisfy the above two conditions.
-      * Even if the remaining votes are all B(`SIGN`, `YES`), when the number of B(`SIGN`, `YES`) does not exceed 2/3 of validators.
-      * Even if the remaining votes are all B(`SIGN`, `NO`), when the number of B(`SIGN`, `NO`) does not exceed 2/3 of validators.
+1. The timer is reset to TIMEOUT_SIGN
+1. The node checks [the proposed ballot is valid](How-to-check-a-ballot-is-valid).
+   * If the proposed ballot is valid, the node broadcasts B(`SIGN`, `YES`).
+   * If the proposed ballot is invalid, the node broadcasts B(`SIGN`, `NO`).
+   * If the proposed ballot is empty, the node broadcasts B(`SIGN`, `EXP`).
+1. Each node receives ballots and when,
+   * the number of B(`SIGN`, `YES`) is greater than or equal to 2/3 of validators, the node broadcasts B(`ACCEPT`, `YES`).
+   * the number of B(`SIGN`, `NO`) is greater than or equal to 2/3 of validators, the node broadcasts B(`ACCEPT`, `NO`).
+   * it is not possible to satisfy the above two conditions, the node broadcasts B(`ACCEPT`, `EXP`). The specific case is,
+      * even if the remaining votes are all B(`SIGN`, `YES`), when the number of B(`SIGN`, `YES`) does not exceed 2/3 of validators.
+      * even if the remaining votes are all B(`SIGN`, `NO`), when the number of B(`SIGN`, `NO`) does not exceed 2/3 of validators.
+   * When the timer expires, the node broadcasts B(`ACCEPT`, `EXP`).
+1. The node goes to the next state.
 
-### `ACCEPT`
-1. The node sets the `ACCEPT` timer to TIMEOUT_ACCEPT.
-1. The next ballot
-   * If the number of B(`SIGN`, `YES`) is greater than or equal to 2/3 of validators, the next ballot is B(`ACCEPT`, `YES`).
-   * If the number of B(`SIGN`, `NO`) is greater than or equal to 2/3 of validators, the next ballot is B(`ACCEPT`, `NO`).
-   * If it is not possible to satisfy the above two conditions as follow, the next ballot is A(`ACCEPT`, `EXP`).
-      * Even if the remaining votes are all B(`SIGN`, `YES`), when the number of B(`SIGN`, `YES`) does not exceed 2/3 of validators.
-      * Even if the remaining votes are all B(`SIGN`, `NO`), when the number of B(`SIGN`, `NO`) does not exceed 2/3 of validators.
-1. The node broadcasts the next ballot.
-1. Whenever the timer expires in following state, the node broadcasts B(`ACCEPT`, `EXP`) and goes to the next state.
-1. Each node receives ballots and goes to the next state when,
-   * the number of B(`ACCEPT`, `YES`) is greater than or equal to 2/3 of validators.
-   * the number of B(`ACCEPT`, `NO`) is greater than or equal to 2/3 of validators.
-   * it is not possible to satisfy the above two conditions.
-      * Even if the remaining votes are all B(`ACCEPT`, `YES`), when the number of B(`ACCEPT`, `YES`) does not exceed 2/3 of validators.
-      * Even if the remaining votes are all B(`ACCEPT`, `NO`), when the number of B(`ACCEPT`, `NO`) does not exceed 2/3 of validators.
-1. It goes to the next state.
-
-### `ALL-CONFIRM`
-1. Confirm and save the block.
-   * If the number of B(`ACCEPT`, `YES`) is greater than 2/3 of validators,
+### `ACCEPT` -> `ALL-CONFIRM`
+1. The timer is reset to TIMEOUT_ACCEPT.
+1. Each node receives ballots and when,
+   * the number of B(`ACCEPT`, `YES`) is greater than or equal to 2/3 of validators,
       * The node confirms and saves the block with proposed transactions even though it is empty.
       * The node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
    * If the number of B(`ACCEPT`, `NO`) is greater than or equal to 2/3 of validators or
