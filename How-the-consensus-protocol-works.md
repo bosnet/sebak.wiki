@@ -35,7 +35,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 * B(Voting State, Voting Hole) - A ballot with voting state and voting hole.
 
-* B(H, R, S) - A ballot with H height, R round and S state.
+* B(H, S) - A ballot with H height and S state.
 
 ### Examples
 
@@ -45,7 +45,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 * B(`ACCEPT`, `EXP`) - A ballot with voting state `INIT` and voting hole `EXP`.
 
-* B(H+1, R, `INIT`) - A ballot with H+1 height, R round and `INIT` state.
+* B(H+1, `INIT`) - A ballot with H+1 height, `INIT` state.
 
 ## Voting Process
 
@@ -54,13 +54,13 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 * If the node has previous block, it goes `INIT`
 
 ### `INIT`
-1. The block height is (the height of previous block) + 1 and the round number is zero.
+1. The block height is (the height of previous block) + 1.
 1. The node sets the `INIT` timer to TIMEOUT_INIT.
 1. The steps to propose transactions are as follows.
-   * [The proposer](How-to-select-the-proposer) of this round broadcasts a B(`INIT`, `YES`).
+   * [The proposer](How-to-select-the-proposer) of this height broadcasts a B(`INIT`, `YES`).
        * The ballot includes valid transactions(only hashes) or empty transaction.
    * The other nodes wait for and receive the B(`INIT`, `YES`).
-   * If the timer expires, the node goes to the next state with B(`INIT`, `EXP`).
+   * If the timer expires, the node goes to the next state after broadcasting B(`INIT`, `EXP`).
 1. The `INIT` timer is removed and the node goes to the next state.
 
 ### `SIGN`
