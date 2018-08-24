@@ -13,7 +13,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 1. `ACCEPT` - Checked that the ballot is valid by validators.
 
-1. `ALL-CONFIRM` - Confirmed block with the valid transactions in the ballot.
+1. `ALL_CONFIRM` - Confirmed block with the transactions in the ballot.
 
 ## Voting Hole
 
@@ -31,7 +31,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 * TIMEOUT_ACCEPT - The timeout for `ACCEPT` state. The default value is 2 sec.
 
-* TIMEOUT_GATHER_TRANSACTIONS - The timeout for gathering transactions. This value is not configurable. It is calculated based on block time and proposed time. Please check [how-to-calculate-timeout-gather-transactions](how-to-calculate-timeout-gather-transactions) in detail.
+* TIMEOUT_ALLCONFIRM - The timeout for `ALLCONFIRM`. This value is not configurable. It is calculated based on block time and proposed time. Please check [how-to-calculate-timeout-allconfirm](how-to-calculate-timeout-allconfirm) in detail.
 
 * B(Voting State, Voting Hole) - A ballot with voting state and voting hole.
 
@@ -90,7 +90,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 ### `ALL-CONFIRM`
 1. the node confirms and saves the block with proposed transactions even though it is empty.
 1. the node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
-1. The node waits for [TIMEOUT_GATHER_TRANSACTIONS](how-to-calculate-timeout-gather-transactions).
+1. The node waits for [TIMEOUT_ALLCONFIRM](how-to-calculate-timeout-allconfirm).
 1. It goes to `INIT` state with height + 1 and round 0
 
 ## Transaction Protocol
