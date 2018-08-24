@@ -30,14 +30,14 @@ func CalculateTimeoutGatherTx(goal, average, untilNow, delta) Duration {
 * delta: the variable to prevent changes sharply of block creation time.
 
 For example,
-* goal: 5sec, average: 7sec, untilNow: 3sec, delta: 1sec
+* goal: 5 sec, average: 7 sec, untilNow: 3 sec, delta: 1 sec
    1. TIMEOUT_GATHER_TX = 5 - 1 - 3 = 1.
    1. In other words, since the average(7) is longer than the goal(5), the node should reduce this block time to 4 
    seconds(untilNow(3) + TIMEOUT_GATHER_TX(1)).
-* goal: 5sec, average: 3sec, untilNow: 4sec, delta: 1sec
+* goal: 5 sec, average: 3 sec, untilNow: 4 sec, delta: 1 sec
    1. TIMEOUT_GATHER_TX = 5 + 1 - 4 = 2.
    1. In other words, since the average(3) is shorter than the goal(5), the node should increase this block time to 6 seconds(untilNow(4) + TIMEOUT_GATHER_TX(2)).
-* goal: 5sec, average: 3sec, untilNow: 7sec, delta: 1sec
+* goal: 5 sec, average: 3 sec, untilNow: 7 sec, delta: 1 sec
    1. TIMEOUT_GATHER_TX = 5 + 1 - 7 = -1.
    1. In other words, since the average(3) is shorter than the goal(5), it is necessary to increase the time taken for consensus. But untilNow(7) has already exceeded the block generation time allowance range(6 = goal + delta), the TIMEOUT_GATHER_TX becomes 0.
 
