@@ -2,18 +2,43 @@
 The `SEBAK` system should have an average block confirmation time of 5 seconds (configurable). Because the BOScoin blockchain has to issue a certain amount of coins periodically according to the white paper, such as the Bitcoin blockchain, and the criterion is block height. Therefore, if the average time for confirming a block is not constant, then the coin issuance is not constant so various problems arise.
 
 ### Solution
-`SEBAK`은 평균 블록 컨펌 시간을 일정하게 만들기 위해서 합의가 이뤄진 직후 TIMEOUT_GATHER_TX 만큼 시간이 지난 후에 블록을 컨펌하고 저장한다.
+To make the average block time be constant, the node sets an interval of TIMEOUT_GATHER_TX after consensus and then the block is confirmed and saved.
 
 ### TIMEOUT_GATHER_TX
-예를 들어 간단하게 설명하자면, 시스템이 5초의 블록 컨펌 시간을 가져야한다고 할 때, 지금까지 블록 생성 시간의 평균이 5초보다 길면 이 변수를 최대한 작게 해서 이번 블록 생성 시간을 줄이고, 5초보다 짧으면 이 변수를 길게 해서 이번 블록 생성 시간을 늘리는 것이다.
-세세한 부분을 알고싶지 않다면 다음은 건너 뛰어도 좋다.
-이 변수는 다음의 네 가지 feature로 계산된다.
-* Goal(G): 목표 평균 블록 생성 시간.
-* Average(A): 특정 시작점 부터 지금까지의 평균 블록 생성 시간. 1일 단위로 평균 블록 생성 시간을 맞춘다면, 특정 시작점은 1일 동안 쌓이는 block height(60(sec) * 60(min) * 24(hour) / 5(G) == 17280)로 나눈 나머지가 0이 되는 블록이 제안된 시각일 것이다(ex. 이번 합의된 블록 height가 17300이라면, 17280번째 블록이 제안된 시각).
-* Start(S): 이번 블록이 제안된 시각.
-* Delta(D): 평균 블록 생성 시간을 맞추기 위해 사용하는 시간 범위.
+There are two purpose of TIMEOUT_GATHER_TX. One is to make the block time be constant as described above, and the other is to put a interval to gather transactions before suggesting the next block.
+I will briefly explain how TIMEOUT_GATHER_TX is calculated, for example.
+Assume that the system needs to have a block confirm time of 5 seconds. If the average block generation time is longer than 5 seconds, the node should decrease this block generation time by making this variable as small as possible. If it is shorter than 5 seconds, the node should increase it.
 
-TIMEOUT_GATHER_TX = (G - D)(now() - S)
-예를 들어, G == 5sec, A == 7sec, now() - S == 3sec 이라면, 
+### In detail
+If you do not want to know the details, you can skip the following information.
+```
+func CalculateTimeoutGatherTx(goal, average, untilNow, delta) Duration {
+  if average >= goal {
+    result = goal - delta - untilNow
+  } else {
+    result = goal + delta - untilNow
+  }
+  if result < 0 {
+    result = 0
+  }
+  return result
+}
+```
+* goal: the goal of block generation time.
+* average: the average of block generation time until now.
+* untilNow: the time from proposed to agreement of this block.
+* delta: the variable to prevent changes sharply of block creation time.
 
-### TIMEOUT_GATHER_TRANSACTIONS
+For example,
+1. goal: 5sec, average: 7sec, untilNow: 3sec, delta: 1sec
+   TIMEOUT_GATHER_TX = 5 - 1 - 3 = 1.
+   In other words, since the average(7) is longer than the goal(5), the node should reduce this block time to 4 
+   seconds(untilNow(3) + TIMEOUT_GATHER_TX(1)).
+1. goal: 5sec, average: 3sec, untilNow: 4sec, delta: 1sec
+   TIMEOUT_GATHER_TX = 5 + 1 - 4 = 2.
+   In other words, since the average(3) is shorter than the goal(5), the node should increase this block time to 6 
+   seconds(untilNow(4) + TIMEOUT_GATHER_TX(2)).
+1. goal: 5sec, average: 3sec, untilNow: 7sec, delta: 1sec
+   TIMEOUT_GATHER_TX = 5 + 1 - 7 = -1.
+   In other words, since the average(3) is shorter than the goal(5), it is necessary to increase the time taken for consensus. But untilNow(7) has already exceeded the block generation time allowance range(6 = goal + delta), the TIMEOUT_GATHER_TX becomes 0.
+
