@@ -1,7 +1,7 @@
 ## Background
 The `SEBAK` system should have an average block confirmation time of 5 seconds (configurable). Because the BOScoin blockchain has to issue a certain amount of coins periodically according to the white paper, such as the Bitcoin blockchain, and the criterion is block height. Therefore, if the average time for confirming a block is not constant, then the coin issuance is not constant so various problems arise.
 
-### Solution
+## Solution
 To make the average block time be constant, the node sets an interval of TIMEOUT_GATHER_TX after consensus and then the block is confirmed and saved.
 
 ### TIMEOUT_GATHER_TX
