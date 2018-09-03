@@ -6,7 +6,7 @@
 1. `TERMINATING` - The node is terminating.
 
 ## How to check the node state is in `SYNC` or `CONSENSUS`
-All node states are checked by flag in NodeRunner basically.
+All node states are checked by the flag in NodeRunner basically.
 But the point is:
 1. When the node is in `SYNC` state.
    * After booting, when the node is ready to receive messages or ballots from validators.
