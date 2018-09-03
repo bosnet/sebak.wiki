@@ -1,17 +1,17 @@
 ## Node State
 
-1. `BOOTING` - The node is booting and not ready to consensus or synchronize.
+1. `BOOTING` - The node is on start but not ready to consensus or synchronize.
 1. `SYNC` - The node is ready to synchronize block but not ready for consensus.
-1. `CONSENSUS` - The node has all the blocks and is ready to proceed with the consensus.
-1. `TERMINATING` - The node is terminating.
+1. `CONSENSUS` - The node has all blocks and ready to proceed with the consensus.
+1. `TERMINATING` - The node terminates.
 
 ## How to check the node state is in `SYNC` or `CONSENSUS`
 All node states are checked by the flag in NodeRunner basically.
-But the point is:
-1. When the node is in `SYNC` state.
-   * After booting, when the node is ready to receive messages or ballots from validators.
-   * The node was in `CONSENSUS` state but when it receives `ACCEPT` ballots, the block height is different with `Last Confirmed + 1`.
-2. When the node is ready to `CONSENSUS`.
+But the points are; 
+1. Cases that node is in `SYNC` state below;
+   * After start, node ready to receive messages or ballots from validators.
+   * The node was in `CONSENSUS` state but when it receives `ACCEPT` ballots, block height is different with `Last Confirmed + 1`.
+2. Conditions that node is ready to `CONSENSUS` below;
    * Having same height with validators.
    * Having all blocks and transactions.
    * All blocks have been validated.
@@ -26,7 +26,7 @@ But the point is:
       1. Gathering `BLOCK`s from validators.
    * From the bottom of the blockchain,
       1. Validation from genesis block to top sequentially.
-* The `SYNC` process ends and the node state is changed to `CONSENSUS`, when
+* The `SYNC` process ends and the node state will change to `CONSENSUS`, when
    * having same height with validators.
    * having all blocks and transactions.
    * all blocks have been validated.
