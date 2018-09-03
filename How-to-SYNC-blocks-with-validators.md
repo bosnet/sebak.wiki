@@ -8,10 +8,10 @@
 ## How to check the node state is in `SYNC` or `CONSENSUS`
 All node states are checked by the flag in NodeRunner basically.
 But the points are; 
-1. Cases that node is in `SYNC` state below;
+1. Cases that node is in `SYNC` state mention below;
    * After start, node ready to receive messages or ballots from validators.
    * The node was in `CONSENSUS` state but when it receives `ACCEPT` ballots, block height is different with `Last Confirmed + 1`.
-2. Conditions that node is ready to `CONSENSUS` below;
+2. Conditions that node is ready to `CONSENSUS` mention below;
    * Having same height with validators.
    * Having all blocks and transactions.
    * All blocks have been validated.
