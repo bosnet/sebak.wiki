@@ -16,17 +16,17 @@ But the points are;
    * Having all blocks and transactions.
    * All blocks have been validated.
 
-## When the node is in `SYNC` state,
+## When Node is in `SYNC` state,
 * Something is processed at top, middle, and bottom at the same time.
    * At the top of the blockchain,
-      1. the node gathers `ACCEPT` ballots but it doesn't validate ballots because not all previous blocks and transactions have been received at this time.
-      2. When `ACCEPT` ballots exceeds the threshold, the node saves the confirmed block in the `BLOCK POOL`.
+      1. Node gathers `ACCEPT` ballots but it doesn't validate ballots because not all previous blocks and transactions have been received at this time.
+      2. When `ACCEPT` ballots exceeds the threshold, Node saves the confirmed block in the `BLOCK POOL`.
       3. Gathering transactions from transaction protocol.
    * In the middle of the blockchain,
       1. Gathering `BLOCK`s from validators.
    * From the bottom of the blockchain,
-      1. Validation from genesis block to top sequentially.
-* The `SYNC` process ends and the node state will change to `CONSENSUS`, when
+      1. Validation from genesis block to latest block sequentially.
+* The `SYNC` process ends and the node state will change to `CONSENSUS` mention below conditions, 
    * having same height with validators.
    * having all blocks and transactions.
    * all blocks have been validated.
