@@ -1,7 +1,7 @@
 ## Node State
 
 1. `BOOTING` - The node is booting and not ready to consensus or synchronize.
-1. `SYNC` - The node is ready to synchronize block but not ready to consensus.
+1. `SYNC` - The node is ready to synchronize block but not ready for consensus.
 1. `CONSENSUS` - The node has all the blocks and is ready to proceed with the consensus.
 1. `TERMINATING` - The node is terminating.
 
@@ -20,7 +20,7 @@ But the point is:
 * Something is processed at top, middle, and bottom at the same time.
    * At the top of the blockchain,
       1. the node gathers `ACCEPT` ballots but it doesn't validate ballots because not all previous blocks and transactions have been received at this time.
-      2. When `ACCEPT` ballots exceeds threshold, the node saves the confirmed block in the `BLOCK POOL`.
+      2. When `ACCEPT` ballots exceeds the threshold, the node saves the confirmed block in the `BLOCK POOL`.
       3. Gathering transactions from transaction protocol.
    * In the middle of the blockchain,
       1. Gathering `BLOCK`s from validators.
