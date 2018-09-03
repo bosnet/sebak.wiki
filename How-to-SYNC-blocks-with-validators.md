@@ -17,7 +17,7 @@ But the points are;
    * All blocks have been validated.
 
 ## When Node is in `SYNC` state,
-* Something is processed at top, middle, and bottom at the same time.
+* Something is proceeded at top, middle, and bottom in blockchain simultaneosly.
    * At the top of the blockchain,
       1. Node gathers `ACCEPT` ballots but it doesn't validate ballots because not all previous blocks and transactions have been received at this time.
       2. When `ACCEPT` ballots exceeds the threshold, Node saves the confirmed block in the `BLOCK POOL`.
