@@ -3,7 +3,7 @@ When a client generates a unfreezing transaction, it really affects the balance 
 This is the unfreezing feature.
 
 ## Solution
-The transaction which withdraw from frozen account should be delayed until the target blockheight.
+The transaction which withdraws from frozen account should be delayed until the target blockheight.
 To do this;
 1. The transaction from the frozen account to general account should be recognized as delayed transaction.
    To delay the transaction, a node which has a delayed transaction list puts the transaction into its own list.
