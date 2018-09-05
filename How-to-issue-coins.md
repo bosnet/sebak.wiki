@@ -15,7 +15,7 @@ To support various coin issuances, the result of a Congress voting has to be sto
 7. According to the conditions, if the issuance is completed, the checker for coin issuance is removed.
 8. Issuance instance is removed by the DEACTIVATE-PF transaction with the hash of the Congress voting result.
 
-# Consideration
+### Consideration
 1. If a node is restarted, the node has to sync the blockchain, create and add the issuance instance in the sync process.
 2. ACTIVATE-PF and DEACTIVATE_PF transactions are signed by the Congress voting committee.
 3. ISSUE transaction is not signed by anybody.
