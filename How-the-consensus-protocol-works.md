@@ -31,7 +31,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 * TIMEOUT_ACCEPT - The timeout for `ACCEPT` state. The default value is 2 sec.
 
-* TIMEOUT_ALLCONFIRM - The timeout for `ALLCONFIRM`. This value is not configurable. It is calculated based on block time and proposed time. Please check [how-to-calculate-timeout-allconfirm](how-to-calculate-timeout-allconfirm) in detail.
+* TIMEOUT_ALLCONFIRM - The timeout for `ALLCONFIRM`. This value is not configurable. It is calculated based on block time and proposed time. Please check [How-to-calculate-timeout-allconfirm](How-to-calculate-timeout-allconfirm) in detail.
 
 * B(Voting State, Voting Hole) - A ballot with voting state and voting hole.
 
