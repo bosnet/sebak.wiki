@@ -6,7 +6,7 @@ There are two protocols in `SEBAK`. One is `ISAAC` protocol for consensus and an
 ## `ISAAC` Protocol
 The `ISAAC` is a consensus protocol based on `PBFT`.
 
-## Voting States
+## `ISAAC` States
 1. `INIT` - Proposed or received a ballot with transactions.
 
 1. `SIGN` - Checked that the ballot is valid by itself.
@@ -33,15 +33,15 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 
 * TIMEOUT_ALLCONFIRM - The timeout for `ALLCONFIRM`. This value is not configurable. It is calculated based on block time and proposed time. Please check [How-to-calculate-timeout-allconfirm](How-to-calculate-timeout-allconfirm) in detail.
 
-* B(Voting State, Voting Hole) - A ballot with voting state and voting hole.
+* B(ISAAC State, Voting Hole) - A ballot with ISAAC state and voting hole.
 
 ### Examples
 
-* B(`INIT`, `YES`) - A ballot with voting state `INIT` and voting hole `YES`.
+* B(`INIT`, `YES`) - A ballot with ISAAC state `INIT` and voting hole `YES`.
 
-* B(`SIGN`, `NO`) - A ballot with voting state `INIT` and voting hole `NO`.
+* B(`SIGN`, `NO`) - A ballot with ISAAC state `INIT` and voting hole `NO`.
 
-* B(`ACCEPT`, `EXP`) - A ballot with voting state `INIT` and voting hole `EXP`.
+* B(`ACCEPT`, `EXP`) - A ballot with ISAAC state `INIT` and voting hole `EXP`.
 
 ## Voting Process
 
