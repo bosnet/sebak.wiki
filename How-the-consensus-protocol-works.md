@@ -86,7 +86,7 @@ The `ISAAC` is a consensus protocol based on `PBFT`.
 ### `ALL-CONFIRM`
 1. the node confirms and saves the block with proposed transactions even though it is empty.
 1. the node filters [invalid transactions](How-to-check-a-ballot-is-valid#transaction-validation) in the transaction pool.
-1. The node waits for [TIMEOUT_ALLCONFIRM](how-to-calculate-timeout-allconfirm).
+1. The node waits for [TIMEOUT_ALLCONFIRM](How-to-calculate-timeout-allconfirm).
 1. It goes to `INIT` state with height + 1 and round 0.
 
 ## Transaction Protocol
