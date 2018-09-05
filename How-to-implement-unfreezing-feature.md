@@ -7,6 +7,5 @@ The transaction which withdraw from frozen account should be delayed until the t
 To do this;
 1. The transaction from the frozen account to general account should be recognized as delayed transaction.
    To delay the transaction, a node which has a delayed transaction list puts the transaction into its own list.
-2. Each proposers should check its delayed transaction list for every blockheight. If it finds the delayed transaction which should be activated because of expires, the proposer generate new transaction which send the amount from fronzen account to general account.
-
-
+2. Each proposers should check its delayed transaction list for every blockheight. If it finds the delayed transaction which should be activated because of expires, the proposer generate new transaction which refers the original transaction.
+3. All nodes which participated in the consensus validate the delayed transaction and execute.
