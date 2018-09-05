@@ -1,5 +1,5 @@
 ## Background
-When a client generates a unfreeze transaction, it really affects the balance of account after some period.
+When a client generates a unfreezing transaction, it really affects the balance of account after some period.
 This is the unfreezing feature.
 
 ## Solution
