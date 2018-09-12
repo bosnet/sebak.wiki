@@ -106,7 +106,7 @@ $ sebak node \
     --tls-key 'sebak.key' \
     --tls-cert 'sebak.crt' \
     --secret-seed SCN4NSV5SVHIZWUDJFT4Z5FFVHO3TFRTOIBQLHMNPAZJ37K5A2YFSCBM \
-    --validators "https://localhost:12346?address=GBWCMWDUZK67YNUZ44UPNVFYZRSCCS4OLE6ORWD4ZLI2MVGY4KJDPHMO https://localhost:12347?addres=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6"
+    --validators "https://localhost:12346?address=GBWCMWDUZK67YNUZ44UPNVFYZRSCCS4OLE6ORWD4ZLI2MVGY4KJDPHMO https://localhost:12347?address=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6"
 ```
 
 This node will be accessible through `https://localhost:12345` and node have 2 another nodes(https://localhost:12346 and https://localhost:12347) as validator.
