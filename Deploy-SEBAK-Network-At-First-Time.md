@@ -38,7 +38,11 @@ $ sebak key generate
 The *public address* will be for genesis block and its account. Now you can generate genesis block like below.
 
 ```
-$ sebak genesis --network-id "this-is-test-sebak-network" GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
+$ sebak genesis \
+    --network-id "this-is-test-sebak-network" \
+    --storage "file:///tmp/db-n0" \
+    GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
+
 successfully created genesis block
 ```
 > You can also check the usage of `sebak key generate` in [SEBAK Commands](SEBAK-Commands#sebak-genesis).
