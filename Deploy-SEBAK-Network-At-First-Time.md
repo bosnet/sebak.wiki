@@ -6,6 +6,8 @@ To deploy the sebak network, the basic steps are mentioned below.
 
 If you already deployed network, generating genesis block should be skipped.
 
+You can run SEBAK as standalone mode, check [Running Standalone Mode](Running-Standalone-Mode).
+
 # How To Compose Network
 
 As we introduced, to compose network is the making small group of nodes, *quorum* and it will be first step. There are several rules to make *quorum*.
