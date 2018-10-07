@@ -1,5 +1,3 @@
-# Running Standalone Mode
-
 By the nature of design, SEBAK should be deployed as composition of nodes and they should tightly connected for consensus. This standalone mode only be recommended for testing and debugging. With standalone mode, you do not need to compose quorum and another server. It does not do the consensus, just execute the incoming messages including transactions, but it do the right work, such as inflation, collecting transaction fee, etc.
 
 ## Installation
