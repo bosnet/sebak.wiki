@@ -38,7 +38,7 @@ $ sebak key generate # for node
     Public Address: GCEQ4M573WODOWCAVBKJBVLLT2MIQ6ZDUYCU6SXFGLKYKL5IWU6JTCBW
 ```
 
-2. Initialize sebak with genesis block.
+2. Initialize sebak with genesis block. You have to put network id, genesis public address and common public address in command line. 
 ```sh
 $ sebak genesis \
     --network-id "this-is-sebak-standalone" \
