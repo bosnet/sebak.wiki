@@ -1,18 +1,14 @@
 ## Prerequisite
-Before installing, you must install Go 1.9 or above and *dep*. You can check how to install *dep* in [dep installation](https://github.com/golang/dep#installation).
+Before installing, you must install Go 1.11 or above and *dep*. You can check how to install *dep* in [dep installation](https://github.com/golang/dep#installation).
 
 To start sebak:
 
 ```
-$ mkdir sebak
+$ # cd to any folder you see fit, and you might want to set GOPATH
+$ git clone https://github.com/bosnet/sebak.git
 $ cd sebak
-$ export GOPATH=$(pwd)
-$ go get boscoin.io/sebak
-$ cd src/boscoin.io/sebak
-$ dep ensure
-```
-```
-$ go install boscoin.io/sebak/cmd/sebak
+$ go install ./...
+$ sebak <command>
 ```
 
 ## Test
