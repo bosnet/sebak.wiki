@@ -22,7 +22,7 @@ You will get the executable `./sebak`. You can use it to deploy.
 
 > For the detailed deployment instruction, please check [Deploy Network](Deploy-SEBAK-Network-At-First-Time).
 
-For standalone mode, SEBAK already prepared the special keyword, `self`. You can simply give only `self` in `--validators` option, you will get the standalone mode of SEBAK.
+For standalone mode, SEBAK already prepared the special command, `self`. You can simply give only `self` in `--validators` option, you will get the standalone mode of SEBAK.
 
 1. Create keypairs for genesis, common and node.
 
