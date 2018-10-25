@@ -88,7 +88,7 @@ $ sebak key generate # for new account
     Public Address: GCQ3RMPRKH5OCFNFCUB33GIV3OSCJXSTIXTMZOSWXYZYJGANYDJ6NOA3
 ```
 
-Create account.
+For Create account, you should put 1 public address for account create and a genesis block secret seed ( or secret key ). 
 
 ```sh
 $ sebak wallet payment \
