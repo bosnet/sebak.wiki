@@ -35,22 +35,25 @@ $ sebak key generate
 
 ## `sebak genesis`
 
-It will create new genesis account and it's block.
+It will create new genesis account and common budget account and it's block.
 
-At first, you should generate new keypair for genesis account.
+At first, you should generate new keypairs for genesis account and common budget account.
 ```
 $ sebak key generate
        Secret Seed: SCAVYSGE44WRBXF3U3VU76ARHXFUGZPHXORLAH4TCFXJVACETT3PHDJU
     Public Address: GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN
+$ sebak key generate
+       Secret Seed: SD673RWCXYOQ5FPJCTUH73N5YNMXHSCKYDFCNFTRLY7QWDT7QJE2YPMH
+    Public Address: GCDGWDPPDOCZ2V3SC7GZ6GWVYPFRL2X64IVZDTXN4PWKEHJ377JX23GV
 ```
-and then, with new public address, `GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN`, you can generate genesis block.
+and then, with new public address for genesis account, `GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN` and for common budget account, `GCDGWDPPDOCZ2V3SC7GZ6GWVYPFRL2X64IVZDTXN4PWKEHJ377JX23GV` you can generate genesis block.
 ```
-$ sebak genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN
+$ sebak genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN GCDGWDPPDOCZ2V3SC7GZ6GWVYPFRL2X64IVZDTXN4PWKEHJ377JX23GV --network-id 'this-is-test-sebak-network'
 ```
 By default, the balance of genesis account will be `1,000,000,000,000`(a hundred billion), of course you can change it with `--balance` option.
 
 ```
-$ sebak genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN --balance 1,000,000,000,000.0000000
+$ sebak genesis GDUGDDCHYCVOSHG6LI62OP7VQVBW65PMPKKLYL272RBO6QIYDTQTR6HN GCDGWDPPDOCZ2V3SC7GZ6GWVYPFRL2X64IVZDTXN4PWKEHJ377JX23GV --network-id 'this-is-test-sebak-network' --balance 1,000,000,000,000.0000000
 ```
 
 ## `sebak tls`
@@ -102,7 +105,7 @@ Flags:
 This is basic example.
 ```
 $ sebak node \
-    --network-id 'this-is-test-sebak-network' \
+    --network-id c \
     --endpoint "https://localhost:12345" \
     --tls-key 'sebak.key' \
     --tls-cert 'sebak.crt' \
