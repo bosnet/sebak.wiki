@@ -38,8 +38,8 @@ $ sebak key generate
 ```
 
 For the Genesis block generation, 2 sets of key pairs(required), network id (required) and storage location(optional) are necessary. 
-First key pair which secret seed and public address meant to be genesis block, 2nd key pair meant to be common. 
-Network id is the unique phrase to distinguish its network.  
+First key pair which secret seed and public address meant to be genesis block, 2nd key pair meant to be common budget account. 
+Network id is the unique key phrase to distinguish its network.  
 Storage mention specific location for save data. 
 Details are looking below.
  
@@ -60,7 +60,7 @@ successfully created genesis block
 
 You should make genesis block in every nodes
 
-# Deploying Node
+# Node deployment
 
 > You don"t need high performance machine for deploying sebak, but your nodes should be on the very fast network environment.
 
