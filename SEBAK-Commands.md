@@ -146,7 +146,7 @@ Flags:
       --freeze              When present, the payment is a frozen account creation. Imply --create.
   -h, --help                help for payment
       --network-id string   network id
-      --verbose             Print extra data (transaction sent)
+      --verbose             Print extra data (transaction sent, before/after balance...)
 
 usage:
   ./sebak wallet unfreezeRequest <sender secret seed> [flags]
@@ -156,7 +156,7 @@ Flags:
       --endpoint string     endpoint to send the transaction to (https / memory address)
   -h, --help                help for unfreezeRequest
       --network-id string   network id
-      --verbose             Print extra data (transaction sent, before/after balance...)
+      --verbose             Print extra data (transaction sent)
 ```
 
 ## `sebak version`
