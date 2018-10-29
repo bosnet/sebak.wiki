@@ -46,14 +46,19 @@ Details are looking below.
 ```
 $ sebak genesis \
     --network-id "this-is-test-sebak-network" \
-    --storage "file:///tmp/db-n0" \
-    GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
+    --storage "file:///tmp/db-n0" \ ( You can set up storage location as you want. )
+     GCXOTSI6IXZNIEYWVJBPZV4VFK7IEQVHRPIC7TFTIN4FFXYK7BVUBCOU ( Genesis block public address. This public address is example.)
+     GBLZVWCICHM4ZFCK2M5IRFOQLANTGT53GX2BEKOQ75FJ2TDK6OEQAF4U ( Common public address. This public address is example.)
+    
 
+
+INFO[10-29|14:57:28] genesis block created      module=main height=1 round=0 timestamp=2018-10-29T14:57:28+0900 total-txs=1 total-ops=2 proposer=
 successfully created genesis block
 ```
+
 > You can also check the usage of `sebak key generate` in [SEBAK Commands](SEBAK-Commands#sebak-genesis).
 
-You must generate genesis block in every nodes
+You should make genesis block in every nodes
 
 # Deploying Node
 
