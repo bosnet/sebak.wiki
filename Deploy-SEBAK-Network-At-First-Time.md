@@ -1,34 +1,34 @@
 To deploy the sebak network, the basic steps are mentioned below.
 
 1. Compose network
-1. Generate genesis block
-1. Deploy each node
+1. Genesis block generation
+1. Node deployment
 
-If you already deployed network, generating genesis block should be skipped.
+If you deployed network already, you should skip generating genesis block .
 
-You can run SEBAK as standalone mode, check [Running Standalone Mode](Running-Standalone-Mode).
+You can run SEBAK in standalone mode, please check [Running Standalone Mode](Running-Standalone-Mode).
 
 # How To Compose Network
 
-As we introduced, to compose network is the making small group of nodes, *quorum* and it will be first step. There are several rules to make *quorum*.
+As introduced, to compose network is the making small group of nodes, *quorum* and it will be first step. There are several rules to make *quorum*.
 
-* One *quorum* should have 4 or more nodes at least, but for testing 3 nodes can be possible
-* If you have several *quorums*, each *quorum* must have same nodes with the other nodes. If you have 2 quourums and each quorum has these nodes for example;
+* One *quorum* should include 4 or more nodes at least, but for testing 3 nodes can be possible.
+* In case of composing several *quorums*, each *quorum* must contain nodes in common with the other quorum. You can understand more specific to see below example; composing 2 quorums and each quorum has these nodes
 
     - quorum #0: node0, node1, node2, **node3**, **node4**
     - quorum #1: **node3**, **node4**, node5, node6, node7
 
-"quorum #0" and "quorum #1" have same nodes, "node3", "node4", these composition of *quorum*, we call, *quorum intersection* and the common nodes is *quorum intersected nodes*. Without *quorum* intersection, the network can not make agreement. In this page, we will introduce a example for one *quorum* and 3 nodes.
+"quorum #0" and "quorum #1" have common nodes, "node3", "node4", these composition of *quorum*, we call, *quorum intersection* and the common nodes is *quorum intersected nodes*. Without *quorum* intersection, the network can not reach agreement. In this page, we will introduce a example for one *quorum* and 3 nodes.
 
 The `network-id` is `this-is-test-sebak-network`.
 
-# Generate Genesis Block
+# Genesis Block generation
 
 > Shortly, blockchain is the chains of block and genesis block is the first block of entire blocks.
 
 Before generating genesis block, you must make the keypair for genesis block.
 
-> Keypair of sebak has 2 important concepts. *secret seed* and *public address*. As name implies, *public address* will be used to represent your account. So you can send and receive payments using the *public address*. The *secret seed* is such like private key. If you open your account, you can use it. This could not be shared with other people, so keep it safe.
+> Keypair of sebak has 2 important concepts. *secret seed* and *public address*. As name implies, *public address* will be used to represent your account. So you can send and receive BOScoin using the *public address*. The *secret seed* is such like private key. When you opened your account, you can use it. Secret seed never be shared with any other people, please keep it safe.
 
 sebak can make keypair, *secret seed* and *public address*.
 ```
@@ -37,8 +37,12 @@ $ sebak key generate
     Public Address: GALQG5SCKCPXUG4ODPMFZJGZ6XBVJTLAJFR7OJKJOJVARA7M4H5SGSOG
 ```
 
-The *public address* will be for genesis block and its account. Now you can generate genesis block like below.
-
+For the Genesis block generation, 2 sets of key pairs(required), network id (required) and storage location(optional) are necessary. 
+First key pair which secret seed and public address meant to be genesis block, 2nd key pair meant to be common. 
+Network id is the unique phrase to distinguish its network.  
+Storage mention specific location for save data. 
+Details are looking below.
+ 
 ```
 $ sebak genesis \
     --network-id "this-is-test-sebak-network" \
