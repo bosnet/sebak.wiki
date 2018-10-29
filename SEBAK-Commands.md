@@ -87,19 +87,35 @@ Usage:
   sebak node [flags]
 
 Flags:
-      --accept-threshold string   accept threshold (default "60")
-      --endpoint string           endpoint uri to listen on (default "https://0.0.0.0:12345")
-  -h, --help                      help for node
-      --log-level string          log level, {crit, error, warn, info, debug} (default "info")
-      --log-output string         set log output file
-      --network-id string         network id
-      --secret-seed string        secret seed of this node
-      --sign-threshold string     sign threshold (default "60")
-      --storage string            storage uri (default "file:///Users/spikeekips/workspace/blockchainos/sebak/src/boscoin.io/sebak/db")
-      --tls-cert string           tls certificate file (default "sebak.crt")
-      --tls-key string            tls key file (default "sebak.key")
-      --validators string         set validator: <endpoint url>?address=<public address>[&alias=<alias>] [ <validator>...]
-      --verbose                   verbose
+      --bind string                  bind to listen on (default "https://0.0.0.0:12345")
+      --block-time string            block creation time (default "5")
+      --debug-pprof                  set debug pprof
+      --genesis string               performs the 'genesis' command before running node. Syntax: key[,balance]
+  -h, --help                         help for node
+      --log string                   set log file
+      --log-format string            log format, {terminal, json} (default "terminal")
+      --log-level string             log level, {crit, error, warn, info, debug} (default "info")
+      --network-id string            network id
+      --operations-limit string      operations limit in a transaction (default "1000")
+      --publish string               endpoint url for other nodes
+      --rate-limit-api list          rate limit for /api: [<ip>=]<limit>-<period>, ex) '10-S' '3.3.3.3=1000-M'
+      --rate-limit-node list         rate limit for /node: [<ip>=]<limit>-<period>, ex) '10-S' '3.3.3.3=1000-M'
+      --secret-seed string           secret seed of this node
+      --storage string               storage uri (default "file:///Users/soonkuk/goworkspace/src/boscoin.io/sebak/db")
+      --sync-check-interval string   sync check interval (default "30s")
+      --sync-fetch-timeout string    sync fetch timeout (default "1m")
+      --sync-pool-size string        sync pool size (default "300")
+      --sync-retry-interval string   sync retry interval (default "10s")
+      --threshold string             threshold (default "67")
+      --timeout-accept string        timeout of the accept state (default "2")
+      --timeout-init string          timeout of the init state (default "2")
+      --timeout-sign string          timeout of the sign state (default "2")
+      --tls-cert string              tls certificate file (default "sebak.crt")
+      --tls-key string               tls key file (default "sebak.key")
+      --transactions-limit string    transactions limit in a ballot (default "1000")
+      --unfreezing-period string     how long freezing must last (default "241920")
+      --validators string            set validator: <endpoint url>?address=<public address>[&alias=<alias>] [ <validator>...]
+      --verbose                      verbose
 ```
 
 This is basic example.
