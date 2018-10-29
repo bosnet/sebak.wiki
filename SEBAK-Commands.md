@@ -121,12 +121,12 @@ Flags:
 This is basic example.
 ```
 $ sebak node \
-    --network-id c \
-    --endpoint "https://localhost:12345" \
+    --network-id 'this-is-test-sebak-network' \
+    --bind "https://localhost:12345" \
     --tls-key 'sebak.key' \
     --tls-cert 'sebak.crt' \
-    --secret-seed SCN4NSV5SVHIZWUDJFT4Z5FFVHO3TFRTOIBQLHMNPAZJ37K5A2YFSCBM \
-    --validators "https://localhost:12346?address=GBWCMWDUZK67YNUZ44UPNVFYZRSCCS4OLE6ORWD4ZLI2MVGY4KJDPHMO https://localhost:12347?address=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6"
+    --secret-seed SBA27UP3J5L62KUAMTGXRUTOVMEOE7JCLNU3WVWBERX3V5TCY6DWWEWM \
+    --validators "https://localhost:12346?address=GCLIHQDMLWU57FWY7RXHU5ZLMK6K6MMKLXGBYDSUEVA3XFQSZVPDU5YA https://localhost:12347?address=GB546SI45FATUDLT7XHPEDAUDY7YTDIDIC4D3D3LGBFV6DJRAGIDGSCZ"
 ```
 
 This node will be accessible through `https://localhost:12345` and node have 2 another nodes(https://localhost:12346 and https://localhost:12347) as validator.
@@ -134,16 +134,29 @@ This node will be accessible through `https://localhost:12345` and node have 2 a
 ## `sebak wallet`
 
 This command allows to interact with the network through the CLI interface.
-Currently, only payment is implemented, with account creation being an option of payment:
+Currently, payment and unfreezeRequest are implemented, with account creation being an option of payment:
 ```
 Usage:
   ./sebak wallet payment <receiver pubkey> <amount> <sender secret seed> [flags]
 
 Flags:
       --create              Whether or not the account should be created
+      --dry-run             Print the transaction instead of sending it
       --endpoint string     endpoint to send the transaction to (https / memory address)
+      --freeze              When present, the payment is a frozen account creation. Imply --create.
   -h, --help                help for payment
-      --network-id string   network id (default "sebak-test-network")
+      --network-id string   network id
+      --verbose             Print extra data (transaction sent)
+
+usage:
+  ./sebak wallet unfreezeRequest <sender secret seed> [flags]
+
+Flags:
+      --dry-run             Print the transaction instead of sending it
+      --endpoint string     endpoint to send the transaction to (https / memory address)
+  -h, --help                help for unfreezeRequest
+      --network-id string   network id
+      --verbose             Print extra data (transaction sent, before/after balance...)
 ```
 
 ## `sebak version`
