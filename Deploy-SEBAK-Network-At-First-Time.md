@@ -105,16 +105,16 @@ $ sebak node \
 
 INFO[10-31|19:18:35] Starting Sebak                           module=main caller=run.go:401
 DBUG[10-31|19:18:35] parsed flags:                            module=main
-	network-id=this-is-test-sebak-network02
+	network-id=this-is-test-sebak-network
 	bind=https://localhost:12345
 	publish=https://localhost:12345
-	storage=file:///tmp/db-n1
+	storage=file:///tmp/db-n0
 	tls-cert=sebak.crt
 	tls-key=sebak.key
 	log-level=debug
 	log-format=terminal
 	log=
-
+....
 ```
 
 and *n1*
@@ -128,6 +128,19 @@ $ sebak node \
     --secret-seed SBGJDQ2J4PIYU7JVGKIBLNF6X3DOEVW3I4W2T77M2B47X2MPSUNXZ7T7 \
     --validators "https://localhost:12345?address=GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F https://localhost:12347?address=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6" \
     --log-level debug \
+
+INFO[10-31|19:18:35] Starting Sebak                           module=main caller=run.go:401
+DBUG[10-31|19:18:35] parsed flags:                            module=main
+	network-id=this-is-test-sebak-network
+	bind=https://localhost:12346
+	publish=https://localhost:12346
+	storage=file:///tmp/db-n1
+	tls-cert=sebak.crt
+	tls-key=sebak.key
+	log-level=debug
+	log-format=terminal
+	log=
+....
 ```
 
 and *n2*
@@ -141,6 +154,19 @@ $ sebak node \
     --secret-seed SDQKKG2MBSAXVLUE5JFNM7MXQ7MV7WPRIEOS7U7KLWFDKYDKXTLSSRTC \
     --validators "https://localhost:12345?address=GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F https://localhost:12346?address=GDPQ2LBYP3RL3O675H2N5IEYM6PRJNUA5QFMKXIHGTKEB5KS5T3KHFA2" \
     --log-level debug \
+
+INFO[10-31|19:18:35] Starting Sebak                           module=main caller=run.go:401
+DBUG[10-31|19:18:35] parsed flags:                            module=main
+	network-id=this-is-test-sebak-network
+	bind=https://localhost:12347
+	publish=https://localhost:12347
+	storage=file:///tmp/db-n2
+	tls-cert=sebak.crt
+	tls-key=sebak.key
+	log-level=debug
+	log-format=terminal
+	log=
+....
 ```
 
 If nodes launched sucessful, each node will connect other nodes and will be ready to make consensus.
