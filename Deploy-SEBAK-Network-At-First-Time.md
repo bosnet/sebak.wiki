@@ -75,7 +75,8 @@ You should make genesis block in every nodes
 | *n2* | https://<span></span>localhost:12347 | *n0 n1* |
 
 * Keys
-`You have to generate new keypairs for deploy nodes through ```sebak key generate ``` .`
+
+You have to generate new keypairs for deploy nodes through ```sebak key generate ``` .
 
 
 ## Running
