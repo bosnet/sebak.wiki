@@ -102,6 +102,19 @@ $ sebak node \
     --secret-seed SCN4NSV5SVHIZWUDJFT4Z5FFVHO3TFRTOIBQLHMNPAZJ37K5A2YFSCBM \
     --validators "https://localhost:12346?address=GDPQ2LBYP3RL3O675H2N5IEYM6PRJNUA5QFMKXIHGTKEB5KS5T3KHFA2 https://localhost:12347?address=GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6" \
     --log-level debug \
+
+INFO[10-31|19:18:35] Starting Sebak                           module=main caller=run.go:401
+DBUG[10-31|19:18:35] parsed flags:                            module=main
+	network-id=this-is-test-sebak-network02
+	bind=https://localhost:12345
+	publish=https://localhost:12345
+	storage=file:///tmp/db-n1
+	tls-cert=sebak.crt
+	tls-key=sebak.key
+	log-level=debug
+	log-format=terminal
+	log=
+
 ```
 
 and *n1*
