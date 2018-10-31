@@ -48,7 +48,7 @@ $ sebak genesis \
     --network-id "this-is-test-sebak-network" \
     --storage "file:///tmp/db-n0" \ ( You can set up storage location as you want. )
      GCXOTSI6IXZNIEYWVJBPZV4VFK7IEQVHRPIC7TFTIN4FFXYK7BVUBCOU ( Genesis block public address. This public address is example.)
-     GBLZVWCICHM4ZFCK2M5IRFOQLANTGT53GX2BEKOQ75FJ2TDK6OEQAF4U ( Common public address. This public address is example.)
+     GBLZVWCICHM4ZFCK2M5IRFOQLANTGT53GX2BEKOQ75FJ2TDK6OEQAF4U ( Common account public address. This public address is example.)
     
 
 
@@ -75,12 +75,7 @@ You should make genesis block in every nodes
 | *n2* | https://<span></span>localhost:12347 | *n0 n1* |
 
 * Keys
-
-| node | *secret seed* | *public address* |
-| -- | -- | -- |
-| *n0* | `SCN4NSV5SVHIZWUDJFT4Z5FFVHO3TFRTOIBQLHMNPAZJ37K5A2YFSCBM` | `GBNUTWSM4FRSEULVMHZF7NFQWIBGEDF5X5OHXFOZJB6SH5MIEDEJEJ2F` |
-| *n1* | `SBGJDQ2J4PIYU7JVGKIBLNF6X3DOEVW3I4W2T77M2B47X2MPSUNXZ7T7` | `GBWCMWDUZK67YNUZ44UPNVFYZRSCCS4OLE6ORWD4ZLI2MVGY4KJDPHMO` |
-| *n2* | `SDQKKG2MBSAXVLUE5JFNM7MXQ7MV7WPRIEOS7U7KLWFDKYDKXTLSSRTC` | `GCZG7MBKRSS6MJVZOALYBJB5C223FSZ43MDTPX2O4UGQTCXTHWBDNUB6` |
+`You have to generate new keypairs for deploy nodes through ```sebak key generate ``` .`
 
 
 ## Running
@@ -88,6 +83,8 @@ You should make genesis block in every nodes
 To run sebak, you need SSL certificates for HTTP2 protocol.
 ```
 $ sebak tls
+
+INFO[10-31|16:55:03] Generate tls certificate and key files   module=tls cert=sebak.crt key=sebak.key out=.
 ```
 
 > If you want to create self-signed SSL certificates, see [Generating a self-signed certificate using OpenSSL](https://www.ibm.com/support/knowledgecenter/en/SSWHYP_4.0.0/com.ibm.apimgmt.cmc.doc/task_apionprem_gernerate_self_signed_openSSL.html).
@@ -97,7 +94,7 @@ After successfully creating genesis block and SSL certificates, run *n0*:
 ```
 $ sebak node \
     --network-id "this-is-test-sebak-network" \
-    --endpoint "https://localhost:12345" \
+    --bind "https://localhost:12345" \
     --tls-key "sebak.key" \
     --tls-cert "sebak.crt" \
     --storage "file:///tmp/db-n0" \
@@ -110,7 +107,7 @@ and *n1*
 ```
 $ sebak node \
     --network-id "this-is-test-sebak-network" \
-    --endpoint "https://localhost:12346" \
+    --bind "https://localhost:12346" \
     --tls-key "sebak.key" \
     --tls-cert "sebak.crt" \
     --storage "file:///tmp/db-n1" \
@@ -123,7 +120,7 @@ and *n2*
 ```
 $ sebak node \
     --network-id "this-is-test-sebak-network" \
-    --endpoint "https://localhost:12347" \
+    --bind "https://localhost:12347" \
     --tls-key "sebak.key" \
     --tls-cert "sebak.crt" \
     --storage "file:///tmp/db-n2" \
