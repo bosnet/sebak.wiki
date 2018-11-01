@@ -1,4 +1,4 @@
-By the nature of design, SEBAK should be deployed as composition of nodes and they should tightly connected for consensus. This standalone mode only be recommended for testing and debugging. With standalone mode, you do not need to compose quorum and another server. It does not do the consensus, just execute the incoming messages including transactions, but it do the right work, such as inflation, collecting transaction fee, etc.
+By the nature of design, SEBAK should be deployed as composition of nodes and they should tightly connected for consensus. This standalone mode recommend only for testing and debugging. With standalone mode, you do not need to compose quorum and another server. It does not make consensus, just execute incoming messages including transactions, but it do the right work, such as inflation, collecting transaction fee, etc.
 
 ## Installation
 
@@ -22,15 +22,15 @@ You will get the executable `./sebak`. You can use it to deploy.
 
 > For the detailed deployment instruction, please check [Deploy Network](Deploy-SEBAK-Network-At-First-Time).
 
-For standalone mode, SEBAK already prepared the special command, `self`. You can simply give only `self` in `--validators` option, you will get the standalone mode of SEBAK.
+For standalone mode, SEBAK already prepared the special command, `self`. You can simply give only `self` in `--validators` option. Then you will get the standalone mode of SEBAK.
 
-1. Create keypairs for genesis, common and node.
+1. Create keypairs for genesis block generation , common account and node.
 
 ```sh
-$ sebak key generate # for genesis
+$ sebak key generate # for genesis block
        Secret Seed: SCAFTDXNCI76JNGT3PNJDYPXZGLMUWX3XKFIM3T2PF5EDPNR2QMBTTWN
     Public Address: GBUQWH7YMPSCNS53CPKBTEFKJONNZNUZWBXQSO7SSPWDT7M34N7OLCD2
-$ sebak key generate # for common
+$ sebak key generate # for common account
        Secret Seed: SB7QADV4VJK4WWQULQME2SFR3KVJPGCHOO5KYWPZI6KVOXL3RQIS7WPO
     Public Address: GCURMNJVC6ICYJSV7C35FHTNJ3PAIY4RYUL6CPNST3MQVGHK6WWNK7LF
 $ sebak key generate # for node
@@ -38,7 +38,7 @@ $ sebak key generate # for node
     Public Address: GCEQ4M573WODOWCAVBKJBVLLT2MIQ6ZDUYCU6SXFGLKYKL5IWU6JTCBW
 ```
 
-2. Initialize sebak with genesis block. You have to put network id, genesis public address and common public address in command line. 
+2. Initialize sebak with genesis block. You have to put network id, genesis public address and common account public address in cmd. 
 ```sh
 $ sebak genesis \
     --network-id "this-is-sebak-standalone" \
@@ -127,7 +127,7 @@ Account before transaction:  {GBUQWH7YMPSCNS53CPKBTEFKJONNZNUZWBXQSO7SSPWDT7M34N
 Receiver account after 5 seconds:  {GCQ3RMPRKH5OCFNFCUB33GIV3OSCJXSTIXTMZOSWXYZYJGANYDJ6NOA3 10000000000000 0  [] [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]}
 ```
 
-This will create account, it's public address is `GCQ3RMPRKH5OCFNFCUB33GIV3OSCJXSTIXTMZOSWXYZYJGANYDJ6NOA3` and it's initial balance will be `1000000.0000000BOS`.
+This will create account, it's public address is `GCQ3RMPRKH5OCFNFCUB33GIV3OSCJXSTIXTMZOSWXYZYJGANYDJ6NOA3` and it's initial balance will be `1000000.0000000 BOS`.
 
 ### Payment
 
