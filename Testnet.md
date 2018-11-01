@@ -43,4 +43,4 @@ When you send a transaction, creating an account or sending a payment, *Testnet*
 
 The network is initialized with 4 accounts. You can test the network with these accounts by `sebak wallet` command. For more details, please see [`sebak wallet`](SEBAK-Commands#sebak-wallet).
 
-> Creating accounts will be supported as soon as possible.
+> ## Creating accounts will be supported as soon as possible.
