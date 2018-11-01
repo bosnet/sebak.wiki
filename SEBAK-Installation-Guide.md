@@ -1,6 +1,5 @@
 ## Prerequisite
-Before installing, you must install Go 1.11 or above and *dep*. You can check how to install *dep* in [dep installation](https://github.com/golang/dep#installation).
-
+Before installing, you must install Go 1.11 or above.
 To start sebak:
 
 ```
