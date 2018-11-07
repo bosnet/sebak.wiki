@@ -22,13 +22,13 @@ The minimum balance of new account.
 ### *Base Fee*
 When you send a transaction, creating an account or sending a payment, *Testnet* network charges an extra *fee* to handle your transaction. **Base Fee** is the amount charged.
 
-# TestNet 
+### TestNet 
 
 | DNS-seed | port | 
 | -- | -- |
 | http://testnet-sebak.blockchainos.org | 2821 | 
 
-# Initial Accounts
+### Initial Accounts
 
 | account | initial balance | public address | secret seed |
 | -- | -- | -- |  -- |
