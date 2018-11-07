@@ -23,14 +23,11 @@ The minimum balance of new account.
 ### *Base Fee*
 When you send a transaction, creating an account or sending a payment, *Testnet* network charges an extra *fee* to handle your transaction. **Base Fee** is the amount charged.
 
-# Nodes
+# testNet
 
-| node | endpoint | validators |
-| -- | -- | -- |
-| *dev-0* | https://testnet-sebak.blockchainos.org:2821 | *dev-1* *dev-2* *dev-3* |
-| *dev-1* | https://dev-1.sebak-testnet.dev.boscoin.io | *dev-0* *dev-2* *dev-3* |
-| *dev-2* | https://dev-2.sebak-testnet.dev.boscoin.io | *dev-0* *dev-1* *dev-3* |
-| *dev-3* | https://dev-3.sebak-testnet.dev.boscoin.io | *dev-0* *dev-1* *dev-2* |
+| node | endpoint |
+| -- | -- |
+| *node-0* | http://testnet-sebak.blockchainos.org:2821 |
 
 # Initial Accounts
 
