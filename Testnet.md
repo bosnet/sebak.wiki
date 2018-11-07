@@ -12,7 +12,6 @@ SEBAK, the code name of the node powering *Testnet* is under active development.
 | name | value |
 | --: | -- |
 | *network-id* | `sebak-testnet` |
-| *genesis account* | `GDMZMF2EAK4E6NSZNSCJQQHQGMAOZ6UI3XQVVLMEJRFDPYHLY7PPHKLP` |
 | *total balance* | `1,000,000,000,000.0000000`BOS |
 | *Minimum Balance* | `0.1`BOS(`1,000,000`GON) |
 | *Base Fee* | `0.001`BOS(`10,000`GON) |
