@@ -27,7 +27,7 @@ When you send a transaction, creating an account or sending a payment, *Testnet*
 
 | node | endpoint | validators |
 | -- | -- | -- |
-| *dev-0* | https://dev-0.sebak-testnet.dev.boscoin.io | *dev-1* *dev-2* *dev-3* |
+| *dev-0* | https://testnet-sebak.blockchainos.org:2821 | *dev-1* *dev-2* *dev-3* |
 | *dev-1* | https://dev-1.sebak-testnet.dev.boscoin.io | *dev-0* *dev-2* *dev-3* |
 | *dev-2* | https://dev-2.sebak-testnet.dev.boscoin.io | *dev-0* *dev-1* *dev-3* |
 | *dev-3* | https://dev-3.sebak-testnet.dev.boscoin.io | *dev-0* *dev-1* *dev-2* |
