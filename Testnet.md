@@ -24,9 +24,9 @@ When you send a transaction, creating an account or sending a payment, *Testnet*
 
 # testNet
 
-| node | endpoint | netwokr id |
-| -- | -- | -- |
-| *node-0* | http://testnet-sebak.blockchainos.org:2821 | sebak-test-network |
+| node | endpoint | 
+| -- | -- |
+| *node-0* | http://testnet-sebak.blockchainos.org:2821 | 
 
 # Initial Accounts
 
