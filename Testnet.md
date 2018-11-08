@@ -24,9 +24,9 @@ When you send a transaction, creating an account or sending a payment, *Testnet*
 
 ### TestNet 
 
-| DNS-seed | port | 
-| -- | -- |
-| http://testnet-sebak.blockchainos.org | 2821 | 
+| endpoint | 
+| -- |
+| http://testnet-sebak.blockchainos.org:2821| 
 
 ### Initial Accounts
 
