@@ -36,10 +36,11 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
         * hash means transaction hash
         * **signature** is signed data from client
            * `
-              **How can we make signature?** 
+              **How can you make signature?** 
              `
         * created means to transcation created time. 
-    * B : `B` means Body. It is RLP data. so you have to encode `B` data to RLP format. It contains ; source , fee, sequence id, and `operations`.
+    * B : `B` means Body. It is RLP data. so you have to encode `B` data to RLP format. 
+          It contains ; source , fee, sequence id, and `operations`.
         * source means that which account send to. 
         * fee : data type is **String**. 
         * sequence id
@@ -48,8 +49,9 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
       
         * operations; is json array consist of H & B. H include type, which means operation type. 
           B include target & amount. 
-            * H : type ( type should be set /payment/ )  
-            * B : source , amount ( amount data type is **String** .) 
+            * H : type ( type should be set 'payment' )  
+            * B : target ( Public address you want to send.) , 
+                  amount ( amount data type is **String** .) 
 
 # Instruction Test on Public testnet 
 
