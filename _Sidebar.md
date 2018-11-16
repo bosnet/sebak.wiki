@@ -3,6 +3,7 @@
 1. [`sebak` commands](SEBAK-Commands)
 1. [Deploy Network](Deploy-SEBAK-network-at-the-first-time)
 1. [Testnet](Testnet)
+1. [Inform to exchanges](Inform-to-Exchanges)
 
 ### Documents
 * [How the consensus protocol works](How-the-consensus-protocol-works)
