@@ -41,7 +41,7 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
 
     * B : `B` means Body. It is RLP data. so you have to encode `B` data to RLP format. 
           It contains ; source , fee, sequence id, and `operations`.
-        * source means that which account send to. 
+        * source; means that public address which will BOScoin withdraw . 
         * fee : data type is **String**. 
         * sequence id
             * How can you get sequence id?
