@@ -46,14 +46,14 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
 
 # Instruction Test on Public testnet 
 
-## start before test on public testnet
+## Start before test on public testnet
 
 **In case of you have seen errors**
 * When you have seen the errors, please record error result call [test net](https://testnet-sebak.blockchainos.org) in json file. 
 * ** In your json file, node.version & node.block information have to be written. 
 * And then send us [e-mail](dev-support@blockchainos.org). 
 
-## Sebak public testnet url 
+## Sebak public testnet url
 You can access [here](https://testnet-sebak.blockchainos.org/)
 - When you access through links, you can test sebak API
     - https://{sebak-ip}/{API}
@@ -62,7 +62,7 @@ You can access [here](https://testnet-sebak.blockchainos.org/)
 ## Sebak-angelbot url for testing. 
 You can access [here. it's angelbot for test!!](https://testnet-angelbot.blockchainos.org/)
 
-## Let's test for migration
+## Let's test for migration.
 - You can access sebak public test net & use sebak-angelbot for test. 
 - You can make account & transaction like as localhost test aforementioned.
 
