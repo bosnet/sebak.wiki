@@ -10,7 +10,7 @@ Please check [sebak installation](SEBAK-Installation-Guide).
 Please check contents in [standalone mode](Running-Standalone-Mode).
 
 ## Installation account creation tool , sebak-angelbot. 
-You can check specific information in [this repo](https://github.com/spikeekips/sebak-angelbot)
+You can check specific information in [this repo](https://github.com/spikeekips/sebak-angelbot).
 Your source.txt file have to be in `tmp` directory. 
 ## Test account creation through sebak-angelbot in localhost enviroment. 
 
