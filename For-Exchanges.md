@@ -1,10 +1,10 @@
 # Pre-required instruction for migration. 
 
-## sebak installation 
+## Sebak installation 
 
 Please check [sebak installation](SEBAK-Installation-Guide).  
 
-## sebak runs on localhost (A.K.A `standalone`)
+## Sebak runs on localhost (A.K.A `standalone`)
 
 Please check contents in [standalone mode](Running-Standalone-Mode) .
 
@@ -13,7 +13,8 @@ You can check specific information in [this repo](https://github.com/spikeekips/
 
 ## Test account creation through sebak-angelbot in localhost enviroment. 
 
-### how to create account using sebak-angelbot? 
+### How to create account using sebak-angelbot?
+
 
 ## Test API in localhost environment
 
