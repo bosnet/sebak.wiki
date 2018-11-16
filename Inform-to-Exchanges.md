@@ -25,7 +25,8 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
            * `
               **How can we make signature?** 
              `
-                          
+           * RLP data format
+               * 
         * created means to transcation created time. 
     * B : `B` means Body. it contains ; source , fee, sequence id, and `operations`.
         * source means that which account send to. 
