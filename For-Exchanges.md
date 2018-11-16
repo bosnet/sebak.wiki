@@ -26,7 +26,7 @@ You can check specific information in [this repo](https://github.com/spikeekips/
 You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/).
 
 ### how to make transaction??
-**required below data format & data **
+**required below data format & data**
 * All data send POST
 * Content-type:json/application 
 * Data Body consist of 3 parts, ; T, H, B 
@@ -38,17 +38,18 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
            * `
               **How can we make signature?** 
              `
-           * RLP data format
-               * 
         * created means to transcation created time. 
-    * B : `B` means Body. it contains ; source , fee, sequence id, and `operations`.
+    * B : `B` means Body. It is RLP data. so you have to encode `B` data to RLP format. It contains ; source , fee, sequence id, and `operations`.
         * source means that which account send to. 
-        * fee
-        * sequence id 
-        * operations is json array consist of H & B. H include type, which means operation type. 
+        * fee : data type is **String**. 
+        * sequence id
+            * How can you get sequence id?
+              
+      
+        * operations; is json array consist of H & B. H include type, which means operation type. 
           B include target & amount. 
-            * H : type 
-            * B : source , amount 
+            * H : type ( type should be set /payment/ )  
+            * B : source , amount ( amount data type is **String** .) 
 
 # Instruction Test on Public testnet 
 
