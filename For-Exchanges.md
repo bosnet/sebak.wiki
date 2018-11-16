@@ -15,8 +15,11 @@ You can check specific information in [this repo](https://github.com/spikeekips/
 ## Test account creation through sebak-angelbot in localhost enviroment. 
 
 ### How to create account using sebak-angelbot?
-
-
+- Running sebak node as [standalone](Running-Standalone-Mode) mode.
+- Execute sebak command `sebak key generate` as much as you want. this key pair will create new account in sebak node in localhost. 
+- Open text editor and put secret-keys and save in `.txt`file. 
+- Running sebak-angelbot in your localhost.
+- From now you can create new account. 
 
 ## Test API in localhost environment
 
