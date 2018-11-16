@@ -1,4 +1,5 @@
 # Pre-required instruction for migration. 
+ - **Before access to Sebak public test-net, BOScoin devteam strongly recommend test in your localhost environment with Sebak standalone mode & Sebak-angelbot.**
 
 ## Sebak installation 
 
@@ -6,7 +7,7 @@ Please check [sebak installation](SEBAK-Installation-Guide).
 
 ## Sebak runs on localhost (A.K.A `standalone`)
 
-Please check contents in [standalone mode](Running-Standalone-Mode) .
+Please check contents in [standalone mode](Running-Standalone-Mode).
 
 ## Installation account creation tool , sebak-angelbot. 
 You can check specific information in [this repo](https://github.com/spikeekips/sebak-angelbot)
@@ -14,6 +15,7 @@ You can check specific information in [this repo](https://github.com/spikeekips/
 ## Test account creation through sebak-angelbot in localhost enviroment. 
 
 ### How to create account using sebak-angelbot?
+
 
 
 ## Test API in localhost environment
@@ -51,7 +53,7 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
 
 **In case of you have seen errors**
 * When you have seen the errors, please record error result call [test net](https://testnet-sebak.blockchainos.org) in json file. 
-* ** In your json file, node.version & node.block information have to be written. 
+* ** In your json file, node.version & node.block information have to be written.**
 * And then send us [e-mail](dev-support@blockchainos.org). 
 
 ## Sebak public testnet url
