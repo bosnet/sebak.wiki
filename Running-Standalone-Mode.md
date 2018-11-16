@@ -53,7 +53,7 @@ $ sebak node \
     --network-id "this-is-sebak-standalone" \
     --bind "http://0.0.0.0:12345" \
     --log-level debug \
-    --secret-seed SDTZT7PHWQWNZYIQL6KNCVROKPP74LKHEKMNERHAXCLGBPLCOWJIANA6 \
+    --secret-seed SDTZT7PHWQWNZYIQL6KNCVROKPP74LKHEKMNERHAXCLGBPLCOWJIANA6 \ # node secret seed
     --validators "self"
 INFO[10-07|13:47:20] Starting Sebak                           module=main caller=run.go:281
 DBUG[10-07|13:47:20] parsed flags:                            module=main
