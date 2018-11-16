@@ -35,10 +35,10 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
         * version means to transaction version. At the moment 1. 
         * hash means transaction hash
         * **signature** is signed data from client
-           * `
-              **How can you make signature?** 
-             `
+           * How can you make signature?
+
         * created means to transcation created time. 
+
     * B : `B` means Body. It is RLP data. so you have to encode `B` data to RLP format. 
           It contains ; source , fee, sequence id, and `operations`.
         * source means that which account send to. 
