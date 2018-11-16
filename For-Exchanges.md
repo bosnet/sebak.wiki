@@ -13,7 +13,7 @@ Please check contents in [standalone mode](Running-Standalone-Mode) .
 You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/).
 
 ### how to make transaction??
-- required
+**required below data format & data **
 * All data send POST
 * Content-type:json/application 
 * Data Body consist of 3 parts, ; T, H, B 
