@@ -38,17 +38,25 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
 
 
 ## Installation account creation tool , sebak-angelbot. 
+You can check specific information in [this repo](https://github.com/spikeekips/sebak-angelbot)
 
 ## Test account creation through sebak-angelbot in localhost enviroment. 
+
 
 # Instruction Test on Public testnet 
 
 ## start before test on public testnet
 
+**In case of you have seen errors**
+* 
+
 ## sebak public testnet url 
-You can access 
+You can access [here](https://testnet-sebak.blockchainos.org/)
+- When you access through links, you can test sebak API
+    - https://{sebak-ip}/{API}
 
 ## sebak public sebak-angelbot url 
+You can access [here. it's angelbot for test!!](https://testnet-angelbot.blockchainos.org/)
 
 ## Let's test for migration 
 
