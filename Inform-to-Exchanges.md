@@ -2,7 +2,11 @@
 
 ## sebak installation 
 
+Please check [sebak installation](SEBAK-Installation-Guide).  
+
 ## sebak runs on localhost (A.K.A `standalone`)
+
+Please check contents in 
 
 ## Test API in localhost environment
 
