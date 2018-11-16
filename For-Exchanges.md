@@ -30,7 +30,7 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
 * All data send POST
 * Content-type:json/application 
 * Data Body consist of 3 parts, ; T, H, B 
-    * T :  
+    * T : 'transaction'
     * H : `H` means Header. it consists of version, hash, signature & created.
         * version means to transaction version. At the moment 1. 
         * hash means transaction hash
