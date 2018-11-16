@@ -8,6 +8,13 @@ Please check [sebak installation](SEBAK-Installation-Guide).
 
 Please check contents in [standalone mode](Running-Standalone-Mode) .
 
+## Installation account creation tool , sebak-angelbot. 
+You can check specific information in [this repo](https://github.com/spikeekips/sebak-angelbot)
+
+## Test account creation through sebak-angelbot in localhost enviroment. 
+
+### how to create account using sebak-angelbot? 
+
 ## Test API in localhost environment
 
 You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/).
@@ -36,13 +43,6 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
           B include target & amount. 
             * H : type 
             * B : source , amount 
-
-
-## Installation account creation tool , sebak-angelbot. 
-You can check specific information in [this repo](https://github.com/spikeekips/sebak-angelbot)
-
-## Test account creation through sebak-angelbot in localhost enviroment. 
-
 
 # Instruction Test on Public testnet 
 
