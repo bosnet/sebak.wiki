@@ -103,7 +103,7 @@ Account before transaction:  {GBUQWH7YMPSCNS53CPKBTEFKJONNZNUZWBXQSO7SSPWDT7M34N
 {
   "T": "transaction",
   "H": {
-    "version": "",
+    "version": "1",
     "created": "2018-10-07T13:54:21.495102000+09:00",
     "signature": "NMgWv37HiXicJdwEZozXM7LwUjmdyFMcKcT47i2viZH8VtQuqsxouDt7U3YbMJbFRSAawthFALgo46Pdmx6mmrh"
   },
@@ -143,7 +143,7 @@ Account before transaction:  {GBUQWH7YMPSCNS53CPKBTEFKJONNZNUZWBXQSO7SSPWDT7M34N
 {
   "T": "transaction",
   "H": {
-    "version": "",
+    "version": "1",
     "created": "2018-10-07T13:57:11.023884000+09:00",
     "signature": "4gJSJFckF8A1YVKSDAz5S4SfrRunF5mYVLe9Wxv13LMGucCtHwzHnKfdVUtMEoQxDqB8xLAcptpJq53EAqjV1JEy"
   },
