@@ -67,9 +67,10 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
 
 ## Start before test on public testnet
 **NOTE: SEBAK support HTTP/2.**
+
 **In case of you have seen errors**
 * When you have seen the errors, please record error result call [test net](https://testnet-sebak.blockchainos.org) in json file. 
-* ** In your json file, node.version & node.block information have to be written.**
+* **In your json file, node.version & node.block information have to be written.**
 * And then send us [e-mail](dev-support@blockchainos.org). 
 
 ## Sebak public testnet url
