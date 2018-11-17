@@ -66,12 +66,14 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
 
 ## Sebak public testnet url
 You can access [here](https://testnet-sebak.blockchainos.org/)
+Link:http://testnet-sebak.blockchainos.org/
 - When you access through links, you can test sebak API
     - https://{sebak-ip}/{API}
     - [API doc link is here](https://bosnet.github.io/sebak/api/)
 
 ## Sebak-angelbot url for testing. 
 You can access [here. it's angelbot for test!!](https://testnet-angelbot.blockchainos.org/)
+Link : https://testnet-angelbot.blockchainos.org/ 
 
 ## Let's test for migration.
 - You can access sebak public test net & use sebak-angelbot for test. 
