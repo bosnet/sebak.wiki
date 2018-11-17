@@ -37,6 +37,13 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
         * version means to transaction version. At the moment 1. 
         * hash means transaction hash
         * **signature** is signed data from client
+            * How can you make signature?
+              
+              Please check this [link](https://github.com/bosnet/web-wallet/blob/5bed0573aee1c76caa60aa399054e85e5223c534/src/libs/newTransaction.js#L70) first. 
+              You need 3 variables to make signature; RLPdata which is hashing, network id and source's secret seed.  
+              You can use [JS SDK](https://github.com/bosnet/sebakjs-util) to make signature or [Python SDK](https://github.com/spikeekips/sebakpy-util).
+              
+              Please check above SDKs. 
         * created means to transcation created time. 
 
     * B : `B` means Body. It is RLP data. so you have to encode `B` data to RLP format. 
