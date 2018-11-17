@@ -37,8 +37,6 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
         * version means to transaction version. At the moment 1. 
         * hash means transaction hash
         * **signature** is signed data from client
-           * How can you make signature?
-
         * created means to transcation created time. 
 
     * B : `B` means Body. It is RLP data. so you have to encode `B` data to RLP format. 
@@ -47,8 +45,7 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
         * fee : data type is **String**. 
         * sequence id
             * How can you get sequence id?
-              
-      
+              - When you finished account creation, you can access 'http(or https)://{IP that you set up sebak node}/api/v1/accounts/{Public address that account you created}'. Then you can see `sequence_id` in response. 
         * operations; is json array consist of H & B. H include type, which means operation type. 
           B include target & amount. 
             * H : type ( type should be set 'payment' )  
