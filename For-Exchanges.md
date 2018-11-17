@@ -20,7 +20,8 @@ You can check specific information in [this repo](https://github.com/spikeekips/
 - Open text editor and put secret-keys and save in `{filename you want}.txt`file. 
 - Running sebak-angelbot in your localhost.
     - When you type sebak-anglebot command, --secret-seed have to be `genesis block` secret seed or account should have some amount of BOScoin.  
-- From now you can create new account. 
+- From now you can create new accounts.
+- You can check account existed or not, when you used `http(or https)://{IP}/api/v1/accounts/{Public address you mentioned on sources.txt}` 
 
 ## Test API in localhost environment
 
