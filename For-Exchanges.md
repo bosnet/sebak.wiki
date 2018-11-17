@@ -1,5 +1,5 @@
 # Pre-required instruction for migration. 
- - **Before access to Sebak public test-net, BOScoin devteam strongly recommend test in your localhost environment with Sebak standalone mode & Sebak-angelbot.**
+ - **Before access to Sebak public test-net, BOScoin devteam strongly recommend test in your localhost environment with [Sebak standalone mode](Running-Standalone-Mode) & [Sebak-angelbot](https://github.com/spikeekips/sebak-angelbot).**
 
 ## Sebak installation 
 
