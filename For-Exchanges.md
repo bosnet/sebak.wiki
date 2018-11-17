@@ -40,6 +40,7 @@ You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/)
             * How can you make signature?
               
               Please check this [link](https://github.com/bosnet/web-wallet/blob/5bed0573aee1c76caa60aa399054e85e5223c534/src/libs/newTransaction.js#L70) first. 
+              You can see that Which kinds of variables necessary. 
               You need 3 variables to make signature; RLPdata which is hashing, network id and source's secret seed.  
               You can use [JS SDK](https://github.com/bosnet/sebakjs-util) to make signature or [Python SDK](https://github.com/spikeekips/sebakpy-util).
               
