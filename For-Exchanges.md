@@ -1,92 +1,62 @@
-# Pre-required instruction for migration. 
- - **Before access to Sebak public test-net, BOScoin devteam strongly recommend test in your localhost environment with [Sebak standalone mode](Running-Standalone-Mode) & [Sebak-angelbot](https://github.com/spikeekips/sebak-angelbot).**
+# Pre-required Instruction
 
-## Sebak installation 
+Before access to Sebak public Testnet, BOScoin devteam strongly recommends to test in your local environment with [standalone mode](Running-Standalone-Mode) & [sebak-angelbot](https://github.com/spikeekips/sebak-angelbot).
 
-Please check [sebak installation](SEBAK-Installation-Guide).  
+In case of you have seen unexpected errors or have questions,
 
-## Sebak runs on localhost (A.K.A `standalone`)
+* Please submit error report or questions to [github issue](https://github.com/bosnet/sebak/issues/new) or [dev-support@blockchainos.org](dev-support@blockchainos.org).
+* When submit to github issue, please set the label, '[Exchange](https://github.com/bosnet/sebak/labels/Exchange)'.
+* In the error report, please include these things,
+
+    * Your error results or questions
+    * Where did you find errors, in [Testnet](https://testnet-sebak.blockchainos.org) or your own environment.
+    * SEBAK version and commit id.
+    * If you request something to SEBAK, the payload you sent.
+
+## Sebak Installation
+
+Please check [SEBAK installation](SEBAK-Installation-Guide).
+
+## Running Sebak on localhost (a.k.a 'standalone mode')
 
 Please check contents in [standalone mode](Running-Standalone-Mode).
 
-## Installation account creation tool , sebak-angelbot. 
-You can check specific information in [this repo](https://github.com/spikeekips/sebak-angelbot).
-- Your source.txt file have to be in `tmp` directory. 
-## Test account creation through sebak-angelbot in localhost enviroment. 
+## Installation sebak-angelbot, the account creation tool
 
-### How to create account using sebak-angelbot?
+You can check specific information in the project page, [sebak-angelbot](https://github.com/spikeekips/sebak-angelbot).
+
+## Test account creation through 'sebak-angelbot' in localhost enviroment
+
+### How to create account using 'sebak-angelbot'?
+
 - Running sebak node as [standalone](Running-Standalone-Mode) mode.
-- Execute sebak command `sebak key generate` as much as you want. this key pair will create new account in sebak node in localhost. 
-- Open text editor and put secret-keys and save in `{filename you want}.txt`file. 
-- Running sebak-angelbot in your localhost.
-    - When you type sebak-anglebot command, --secret-seed have to be `genesis block` secret seed or account should have some amount of BOScoin.  
+- Execute sebak command `$ sebak key generate` as much as you want. this key pair will be used to create new account in sebak node. We recommend almost 100 keypair.
+- Open text editor and put secret-keys line by line and save in `sources.txt` file.
+- Running 'sebak-angelbot' in your localhost. In 'sebak-anglebot' command line options, we recommend `--secret-seed` to be secret seed of `genesis account`.
 - From now you can create new accounts.
-- You can check account existed or not, when you used `http(or https)://{IP}/api/v1/accounts/{Public address you mentioned on sources.txt}` 
+- You can check account existed or not, when you used `http(or https)://localhost:12345/api/v1/accounts/<one of public address you set in sources.txt>`
 
 ## Test API in localhost environment
 
 You can check [Sebak API document contents](https://bosnet.github.io/sebak/api/).
 
-### how to make transaction??
+### How to make transaction??
 **required below data format & data**
-* All data send POST
-* Content-type:json/application 
-* Data Body consist of 3 parts, ; T, H, B 
-    * T : 'transaction'
-    * H : `H` means Header. it consists of version, hash, signature & created.
-        * version means to transaction version. At the moment 1. 
-        * hash means transaction hash
-        * **signature** is signed data from client
-            * How can you make signature?
-              
-              Please check this [link](https://github.com/bosnet/web-wallet/blob/5bed0573aee1c76caa60aa399054e85e5223c534/src/libs/newTransaction.js#L70) first. 
-              
-              You can see that Which kinds of variables necessary. 
-              
-              You need 3 variables to make signature; RLPdata which is hashing, network id and source's secret seed.  
-              
-              You can use [JS SDK](https://github.com/bosnet/sebakjs-util) to make signature or [Python SDK](https://github.com/spikeekips/sebakpy-util).
-              
-              Please check above SDKs. 
-        * created means to transcation created time. 
 
-    * B : `B` means Body. It is RLP data. so you have to encode `B` data to RLP format. 
-          It contains ; source , fee, sequence id, and `operations`.
-        * source; means that public address which will BOScoin withdraw . 
-        * fee : data type is **String**. 
-        * sequence id
-            * How can you get sequence id?
-              - When you finished account creation, you can access 'http(or https)://{IP that you set up sebak node}/api/v1/accounts/{Public address that account you created}'. Then you can see `sequence_id` in response. 
-        * operations; is json array consist of H & B. H include type, which means operation type. 
-          B include target & amount. 
-            * H : type ( type should be set 'payment' )  
-            * B : target ( Public address you want to send.) , 
-                  amount ( amount data type is **String** .) 
+* All data must be sent through `POST` method
+* `Content-type` must be `application/json`
+* The structure of transaction, you can check in [API doc for Post Transaction](https://bosnet.github.io/sebak/api/#trasactions-transactions-post).
+* BOScoin devteam is still developing the official SDK for various language and environments. At this time, you can use these,
 
-# Instruction Test on Public testnet 
+    - [sebakjs-util](https://github.com/bosnet/sebakjs-util): Javascript library
+    - [sebakpy-util](https://github.com/spikeekips/sebakpy-util): Python library
 
-## Start before test on public testnet
-**NOTE: SEBAK support HTTP/2.**
+# Instruction test on Public Testnet
 
-**In case of you have seen errors**
-* When you have seen the errors, please record error result call [test net](https://testnet-sebak.blockchainos.org) in json file. 
-* **In your json file, node.version & node.block information have to be written.**
-* And then send us [e-mail](dev-support@blockchainos.org). 
+**NOTE: SEBAK only supports HTTP/2.**
 
-## Sebak public testnet url
-You can access [here](https://testnet-sebak.blockchainos.org/).
+## Sebak public Testnet
+You can access https://testnet-sebak.blockchainos.org . You can test sebak API, [API docs](https://bosnet.github.io/sebak/api/).
 
-Link:http://testnet-sebak.blockchainos.org/
-- When you access through links, you can test sebak API
-    - https://{sebak-ip}/{API}
-    - [API doc link is here](https://bosnet.github.io/sebak/api/)
-
-## Sebak-angelbot url for testing. 
-You can access [here. it's angelbot for test!!](https://testnet-angelbot.blockchainos.org/)
-
-Link : https://testnet-angelbot.blockchainos.org/ 
-
-## Let's test for migration.
-- You can access sebak public test net & use sebak-angelbot for test. 
-- You can make account & transaction like as localhost test aforementioned.
-
+## 'sebak-angelbot' for testing.
+You can access https://testnet-angelbot.blockchainos.org .
