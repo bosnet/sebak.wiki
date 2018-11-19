@@ -29,6 +29,8 @@ You can check specific information in the project page, [sebak-angelbot](https:/
 
 ### How to create account using 'sebak-angelbot'?
 
+NOTE: when you send transaction, Please take care of BOScoin's measure of amount. **BOScoin unit should be GON.** It is decimal unit in BOScoin like as Satoshi in the Bitcoin and Gwei in the Ethereum. **So 1 BOS equals to 10,000,000 GON.**
+
 - Running sebak node as [standalone](Running-Standalone-Mode) mode.
 - Execute sebak command `$ sebak key generate` as much as you want. this key pair will be used to create new account in sebak node. We recommend almost 100 keypair.
 - Open text editor and put secret-keys line by line and save in `sources.txt` file.
