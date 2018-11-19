@@ -26,7 +26,7 @@ When you send a transaction, creating an account or sending a payment, *Testnet*
 
 | endpoint | 
 | -- |
-| http://testnet-sebak.blockchainos.org:2821| 
+| http://testnet-sebak.blockchainos.org| 
 
 ### Initial Accounts
 
