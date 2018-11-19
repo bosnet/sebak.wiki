@@ -3,7 +3,7 @@
 1. [`sebak` commands](https://github.com/bosnet/docs/blob/master/sebak_command.md)
 1. [Deploy Network](https://github.com/bosnet/docs/blob/master/sebak_deployment.md)
 1. [Testnet](https://github.com/bosnet/docs/blob/master/sebak_testnet.md)
-1. [For exchanges](https://github.com/bosnet/docs/blob/master/sebak_for_exchanges.md)
+1. [For exchanges](for-exchange)
 
 ### Documents
 * [How the consensus protocol works](How-the-consensus-protocol-works)
