@@ -1,5 +1,5 @@
 ### Getting Started
-1. [Installation](https://github.com/bosnet/docs/blob/master/sebak_Installation.md)
+1. [Installation](SEBAK-Installation-Guide)
 1. [`sebak` commands](SEBAK-Commands)
 1. [Deploy Network](Deploy-SEBAK-network-at-the-first-time)
 1. [Testnet](Testnet)
