@@ -1,1 +1,1 @@
-[~~Testnet~~]() | [~~Testnet Wallet~~]() | [boscoin.io](https://boscoin.io) | [Whitepaper](https://boscoin.io/article/overview-of-white-paper-2-part1/)
+[boscoin.io](https://boscoin.io) | [Whitepaper](https://boscoin.io/article/overview-of-white-paper-2-part1/)
