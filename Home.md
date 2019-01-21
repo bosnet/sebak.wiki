@@ -1,2 +1,2 @@
-If you need more information about set up deployment and test and API , please visit [BOScoin dev tech blog](http://devteam.blockchainos.org/).
+If you need more information about set up deploy, test and API, etc , please visit [BOScoin dev tech blog](http://devteam.blockchainos.org/).
 
